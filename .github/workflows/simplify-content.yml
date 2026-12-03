@@ -1,0 +1,47 @@
+name: Simplify content (one-off)
+
+# Temporary: runs scripts/simplify-content.ts against the production CMS, using the
+# same secrets as the content backup. Removed from the branch before it is merged.
+# APPLY 'false' prints a dry run; 'true' saves a snapshot artifact, then writes.
+
+on:
+  push:
+    branches: [claude/stoic-pascal-yxs44b]
+    paths: ['.github/workflows/simplify-content.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simplify-content
+  cancel-in-progress: false
+
+env:
+  APPLY: 'false'
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Rewrite content
+        run: |
+          if [ "$APPLY" = "true" ]; then pnpm simplify:content --apply; else pnpm simplify:content; fi
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+      - name: Keep snapshot
+        if: env.APPLY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: simplify-content-snapshot
+          path: tmp/simplify-content-snapshot-*.json
+          retention-days: 90
