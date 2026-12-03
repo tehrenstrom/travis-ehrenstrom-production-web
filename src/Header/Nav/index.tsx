@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react'
 
 import type { Header as HeaderType } from '@/payload-types'
@@ -13,8 +14,19 @@ type HeaderNavProps = {
 const isActive = (pathname: string | null | undefined, url: string | null | undefined) =>
   Boolean(pathname && url && url.startsWith('/') && url !== '/' && pathname.startsWith(url))
 
+// The mailing list is the site's main ask, so it is always in the nav,
+// whatever the CMS nav items are.
+const MAILING_LIST = { label: 'Mailing list', url: '/mailing-list' }
+
+const linkClass = (active: boolean) =>
+  cn(
+    'no-underline transition-colors hover:text-foreground',
+    active ? 'text-foreground' : 'text-muted-foreground',
+  )
+
 export const HeaderNav: React.FC<HeaderNavProps> = ({ data, pathname }) => {
   const navItems = data?.navItems || []
+  const hasMailingList = navItems.some(({ link }) => link.url === MAILING_LIST.url)
 
   return (
     <nav className="flex flex-wrap gap-x-5 gap-y-1">
@@ -22,13 +34,18 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, pathname }) => {
         <CMSLink
           {...link}
           appearance="inline"
-          className={cn(
-            'no-underline transition-colors hover:text-foreground',
-            isActive(pathname, link.url) ? 'text-foreground' : 'text-muted-foreground',
-          )}
+          className={linkClass(isActive(pathname, link.url))}
           key={i}
         />
       ))}
+      {!hasMailingList && (
+        <Link
+          className={linkClass(isActive(pathname, MAILING_LIST.url))}
+          href={MAILING_LIST.url}
+        >
+          {MAILING_LIST.label}
+        </Link>
+      )}
     </nav>
   )
 }

@@ -10,6 +10,7 @@
  *
  *   pnpm simplify:content           dry run: prints what would change, writes nothing
  *   pnpm simplify:content --apply   saves a snapshot to tmp/, then writes
+ *   --only contact,booking          rewrite just these pages; forms and nav untouched
  *
  * Revalidation hooks can't run outside Next, so run this BEFORE deploying the
  * redesign; the deploy's build then renders the new copy.
@@ -24,6 +25,8 @@ import { getPayload } from 'payload'
 import type { Form, Page } from '../src/payload-types'
 
 const APPLY = process.argv.includes('--apply')
+const onlyArg = process.argv[process.argv.indexOf('--only') + 1]
+const ONLY = process.argv.includes('--only') ? (onlyArg ?? '').split(',').filter(Boolean) : null
 const EMAIL = 'travisehrenstrom@gmail.com'
 
 // ---------------------------------------------------------------------------
@@ -101,7 +104,7 @@ const formBlock = (form: Form | string | null | undefined) => {
 }
 
 const LICENSING = p(
-  'Every song is available to license, one-stop: master and publishing cleared with one signature.',
+  'Looking for music to license? Every song is one-stop: master and publishing cleared with one signature.',
 )
 
 // ---------------------------------------------------------------------------
@@ -190,21 +193,18 @@ const REWRITES: Record<string, Rewrite> = {
       content(
         p('Email me at ', { a: EMAIL, href: `mailto:${EMAIL}` }, ', or use the form below.'),
         p(
-          "If you're booking a show, there are press kits for ",
+          'For booking, here are the press kits for ',
           { a: 'solo shows', href: '/booking/solo' },
-          ' and for ',
+          ' and ',
           { a: 'TEB', href: '/booking/teb' },
-          '. I also play ',
-          { a: 'house concerts', href: '/house-concerts' },
           '.',
         ),
-        LICENSING,
       ),
       formBlock(existingForm(current)),
     ],
     meta: {
       title: 'Contact',
-      description: 'Booking, press, house concerts and licensing for Travis Ehrenstrom and TEB.',
+      description: 'Get in touch with Travis Ehrenstrom about booking, press, or anything else.',
     },
   }),
 
@@ -390,7 +390,11 @@ const run = async () => {
   console.log(APPLY ? 'Applying content rewrite.\n' : 'Dry run (pass --apply to write).\n')
 
   try {
-    const slugs = Object.keys(REWRITES)
+    const unknown = (ONLY ?? []).filter((slug) => !(slug in REWRITES))
+    if (ONLY && (ONLY.length === 0 || unknown.length)) {
+      throw new Error(`--only takes page slugs from: ${Object.keys(REWRITES).join(', ')}`)
+    }
+    const slugs = ONLY ?? Object.keys(REWRITES)
     const { docs: pages } = await payload.find({
       collection: 'pages',
       where: { slug: { in: slugs } },
@@ -399,14 +403,19 @@ const run = async () => {
       pagination: false,
       overrideAccess: true,
     })
-    const { docs: forms } = await payload.find({
-      collection: 'forms',
-      where: { title: { in: Object.keys(FORMS) } },
-      depth: 0,
-      limit: 100,
-      pagination: false,
-      overrideAccess: true,
-    })
+    // --only rewrites pages and nothing else.
+    const forms: Form[] = ONLY
+      ? []
+      : (
+          await payload.find({
+            collection: 'forms',
+            where: { title: { in: Object.keys(FORMS) } },
+            depth: 0,
+            limit: 100,
+            pagination: false,
+            overrideAccess: true,
+          })
+        ).docs
     const header = await payload.findGlobal({ slug: 'header', depth: 0, overrideAccess: true })
 
     const missing = slugs.filter((slug) => !pages.some((page) => page.slug === slug))
@@ -419,10 +428,12 @@ const run = async () => {
       console.log(`--- now\n${plain(page.hero?.richText)}${describeLayout(page.layout)}`)
       console.log(`--- new\n${plain(next.hero.richText)}${describeLayout(next.layout)}`)
     }
-    console.log(`=== header nav`)
-    console.log(`now: ${(header.navItems ?? []).map((item) => item.link.label).join(', ')}`)
-    console.log(`new: ${NAV.map((item) => item.label).join(', ')}\n`)
-    console.log(`=== forms: ${forms.map((form) => form.title).join(', ')}\n`)
+    if (!ONLY) {
+      console.log(`=== header nav`)
+      console.log(`now: ${(header.navItems ?? []).map((item) => item.link.label).join(', ')}`)
+      console.log(`new: ${NAV.map((item) => item.label).join(', ')}\n`)
+      console.log(`=== forms: ${forms.map((form) => form.title).join(', ')}\n`)
+    }
 
     if (!APPLY) return
 
@@ -466,13 +477,15 @@ const run = async () => {
       console.log(`updated form "${form.title}"`)
     }
 
-    await payload.updateGlobal({
-      slug: 'header',
-      overrideAccess: true,
-      context: { disableRevalidate: true },
-      data: { navItems: NAV.map((link) => ({ link: { type: 'custom' as const, ...link } })) },
-    })
-    console.log('updated header nav')
+    if (!ONLY) {
+      await payload.updateGlobal({
+        slug: 'header',
+        overrideAccess: true,
+        context: { disableRevalidate: true },
+        data: { navItems: NAV.map((link) => ({ link: { type: 'custom' as const, ...link } })) },
+      })
+      console.log('updated header nav')
+    }
     console.log('\nDone. Deploy the redesign next so the build renders the new copy.')
   } finally {
     await payload.destroy()

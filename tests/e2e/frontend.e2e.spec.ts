@@ -54,6 +54,12 @@ test.describe('Frontend', () => {
 
   test('header nav is the four plain links', async ({ page }) => {
     await page.goto(BASE)
-    await expect(page.locator('header nav a')).toHaveText(['Shows', 'Music', 'About', 'Contact'])
+    await expect(page.locator('header nav a')).toHaveText([
+      'Shows',
+      'Music',
+      'About',
+      'Contact',
+      'Mailing list',
+    ])
   })
 })
