@@ -8,14 +8,13 @@ import { cn } from '@/utilities/ui'
 
 /**
  * Build the Bandcamp embed URL for the bar. We use the compact `size=small`
- * player (a ~42px-tall horizontal transport) tinted to the dusk palette so it
- * blends into the dark bar. A specific track is deep-linked with `t=<n>`.
+ * player (a ~42px-tall horizontal transport) tinted to match the ink bar. A specific track is deep-linked with `t=<n>`.
  *
  * Bandcamp embeds are cross-origin and cannot be driven by JS, so this iframe
  * *is* the transport — there are no custom play/seek/volume controls.
  */
 const buildEmbedUrl = (bandcampId: string, trackNum?: number) => {
-  const base = `https://bandcamp.com/EmbeddedPlayer/album=${bandcampId}/size=small/bgcol=261f13/linkcol=faf3e2/tracklist=false/transparent=true/`
+  const base = `https://bandcamp.com/EmbeddedPlayer/album=${bandcampId}/size=small/bgcol=1f1d1a/linkcol=ecebe7/tracklist=false/transparent=true/`
   return trackNum ? `${base}t=${trackNum}/` : base
 }
 
@@ -35,18 +34,18 @@ export const StickyPlayer: React.FC = () => {
     <div
       aria-hidden={!nowPlaying}
       className={cn(
-        'fixed inset-x-0 bottom-0 z-40 transition-transform duration-[350ms] ease-teb-out',
+        'fixed inset-x-0 bottom-0 z-40 transition-transform duration-base',
         nowPlaying ? 'translate-y-0' : 'translate-y-full',
       )}
       role="region"
       aria-label="Audio player"
     >
-      <div className="border-t border-sepia-700 bg-sepia-900/95 text-oat-50 shadow-lg backdrop-blur-[14px]">
+      <div className="bg-[#1f1d1a] text-[#ecebe7]">
         <div className="container flex items-center gap-4 py-2.5">
           {nowPlaying && (
             <>
               {/* Cover */}
-              <div className="h-[46px] w-[46px] flex-none overflow-hidden rounded-sm bg-sepia-800">
+              <div className="h-[46px] w-[46px] flex-none overflow-hidden">
                 {nowPlaying.coverUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -59,10 +58,8 @@ export const StickyPlayer: React.FC = () => {
 
               {/* Metadata */}
               <div className="hidden min-w-0 min-[480px]:block">
-                <div className="truncate font-display font-semibold text-oat-50">
-                  {nowPlaying.title}
-                </div>
-                <div className="truncate font-mono text-[11px] uppercase tracking-[0.06em] text-sepia-400">
+                <div className="truncate">{nowPlaying.title}</div>
+                <div className="truncate text-sm text-[#9b978f]">
                   {nowPlaying.releaseTitle}
                 </div>
               </div>
@@ -75,14 +72,14 @@ export const StickyPlayer: React.FC = () => {
                   className="block h-[42px] w-full border-0"
                   loading="lazy"
                   src={buildEmbedUrl(nowPlaying.bandcampId, nowPlaying.trackNum)}
-                  title={`${nowPlaying.title} — Bandcamp player`}
+                  title={`${nowPlaying.title}, Bandcamp player`}
                 />
               </div>
 
               {/* Close */}
               <button
                 aria-label="Close player"
-                className="flex h-9 w-9 flex-none items-center justify-center rounded-full text-oat-100 transition-colors duration-fast ease-teb-out hover:bg-gold-400/15 hover:text-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                className="flex h-9 w-9 flex-none items-center justify-center hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ecebe7]"
                 onClick={clear}
                 type="button"
               >

@@ -8,18 +8,22 @@ test.describe('Frontend', () => {
 
     await expect(page).toHaveTitle(/Travis Ehrenstrom/)
 
+    // On the home page the site name in the header is the h1.
     const heading = page.locator('h1').first()
 
-    await expect(heading).toHaveText('Songs about people and place, played with friends.')
+    await expect(heading).toHaveText('Travis Ehrenstrom')
   })
 
   const pages: { path: string; h1: string | RegExp }[] = [
-    { path: '/mailing-list', h1: 'Stay in the loop' },
-    { path: '/booking', h1: 'Booking & Press' },
-    { path: '/booking/solo', h1: 'Travis Ehrenstrom — solo' },
+    { path: '/mailing-list', h1: 'Mailing list' },
+    { path: '/about', h1: 'About' },
+    { path: '/booking', h1: 'Booking' },
+    { path: '/booking/solo', h1: 'Travis Ehrenstrom' },
     { path: '/booking/teb', h1: 'TEB' },
-    { path: '/house-concerts', h1: 'Host a house concert' },
-    { path: '/contact', h1: 'Say hello' },
+    { path: '/house-concerts', h1: 'House concerts' },
+    { path: '/contact', h1: 'Contact' },
+    { path: '/shows', h1: 'Shows' },
+    { path: '/music', h1: 'Music' },
     { path: '/store', h1: 'Store' },
   ]
 
@@ -33,7 +37,7 @@ test.describe('Frontend', () => {
   test('/list redirects to /mailing-list (QR alias)', async ({ page }) => {
     await page.goto(`${BASE}/list`)
     await expect(page).toHaveURL(`${BASE}/mailing-list`)
-    await expect(page.locator('h1').first()).toHaveText('Stay in the loop')
+    await expect(page.locator('h1').first()).toHaveText('Mailing list')
   })
 
   test('flat press-kit slugs redirect to nested paths', async ({ page }) => {
@@ -41,9 +45,15 @@ test.describe('Frontend', () => {
     await expect(page).toHaveURL(`${BASE}/booking/solo`)
   })
 
-  test('home shows the two-doors chooser and capture form', async ({ page }) => {
+  test('home shows the shows list and the mailing list form', async ({ page }) => {
     await page.goto(BASE)
-    await expect(page.getByRole('heading', { name: 'Pick your room' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Join the list' }).first()).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Shows' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Mailing list' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Join' })).toBeVisible()
+  })
+
+  test('header nav is the four plain links', async ({ page }) => {
+    await page.goto(BASE)
+    await expect(page.locator('header nav a')).toHaveText(['Shows', 'Music', 'About', 'Contact'])
   })
 })

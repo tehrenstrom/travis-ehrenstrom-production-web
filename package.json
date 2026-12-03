@@ -28,7 +28,8 @@
     "update:contact-emails": "tsx scripts/update-contact-form-emails.ts",
     "update:home-hero": "tsx scripts/update-home-hero-cta.ts",
     "update:nav": "tsx scripts/update-nav.ts",
-    "seed:redesign": "tsx scripts/seed-redesign.ts"
+    "seed:redesign": "tsx scripts/seed-redesign.ts",
+    "simplify:content": "tsx scripts/simplify-content.ts"
   },
   "dependencies": {
     "@payloadcms/admin-bar": "3.69.0",

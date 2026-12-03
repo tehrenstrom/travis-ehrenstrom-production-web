@@ -24,7 +24,7 @@ export default async function ShowsPage() {
   const hasHero = Boolean(page?.hero?.type && page.hero.type !== 'none')
 
   return (
-    <article className="pt-8 pb-24">
+    <article>
       <PageClient />
       <PayloadRedirects disableNotFound url="/shows" />
 
@@ -34,21 +34,10 @@ export default async function ShowsPage() {
       {hasHero && page?.hero && <RenderHero {...page.hero} />}
       {page?.layout && <RenderBlocks blocks={page.layout} />}
 
-      {!hasHero && (
-        <div className="container mt-8">
-          <div className="max-w-3xl">
-            <p className="mb-4 font-mono text-label uppercase text-primary">Tour dates</p>
-            <h1 className="font-display font-extrabold tracking-display text-display-lg md:text-display-xl">
-              Shows
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Upcoming dates and past stops, kept current through Bandsintown.
-            </p>
-          </div>
-        </div>
-      )}
+      {/* hero type 'none' means "no hero": fall back to a plain page heading */}
+      {!hasHero && <h1 className="container mb-10 text-3xl">Shows</h1>}
 
-      <section className="container mt-10">
+      <section className="container">
         <BandsintownCalendar includePast />
       </section>
     </article>
@@ -73,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateMeta({
     doc: result.docs?.[0] || null,
     fallbackTitle: 'Shows',
-    fallbackDescription: 'Upcoming and past shows for Travis Ehrenstrom Band (TEB).',
+    fallbackDescription: 'Upcoming shows for Travis Ehrenstrom, solo and with TEB.',
     path: '/shows',
   })
 }

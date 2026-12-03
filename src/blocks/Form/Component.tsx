@@ -110,7 +110,7 @@ export const FormBlock: React.FC<
             setError({
               message:
                 req.status >= 500 || !serverMessage
-                  ? "Sorry — we couldn't add you to the list just now. Please try again in a moment."
+                  ? "Sorry, that didn't go through. Please try again in a moment."
                   : serverMessage,
               status: String(req.status),
             })
@@ -140,7 +140,7 @@ export const FormBlock: React.FC<
           setIsLoading(false)
           setError({
             message:
-              "Sorry — we couldn't reach the server. Please check your connection and try again.",
+              "Sorry, that didn't go through. Please check your connection and try again.",
           })
         }
       }
@@ -151,11 +151,11 @@ export const FormBlock: React.FC<
   )
 
   return (
-    <div className="container lg:max-w-[48rem]">
+    <div className="container my-12">
       {enableIntro && introContent && !hasSubmitted && (
-        <RichText className="mb-8 lg:mb-12" data={introContent} enableGutter={false} />
+        <RichText className="mb-8" data={introContent} enableGutter={false} />
       )}
-      <div className="rounded-md border border-border bg-card p-4 lg:p-6">
+      <div className="max-w-md">
         <FormProvider {...formMethods}>
           {!isLoading && hasSubmitted && confirmationType === 'message' && (
             <RichText data={confirmationMessage} />
@@ -176,7 +176,7 @@ export const FormBlock: React.FC<
                     const Field: React.FC<any> = fields?.[field.blockType as keyof typeof fields]
                     if (Field) {
                       return (
-                        <div className="mb-6 last:mb-0" key={index}>
+                        <div className="mb-4 last:mb-0" key={index}>
                           <Field
                             form={formFromProps}
                             {...field}

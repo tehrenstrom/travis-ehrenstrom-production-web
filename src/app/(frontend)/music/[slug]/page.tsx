@@ -68,7 +68,7 @@ export default async function ReleasePage({ params: paramsPromise }: Args) {
       .map((link) => ({ label: link.label, url: link.url })) || []
 
   return (
-    <article className="pt-16 pb-24">
+    <article>
       <PageClient />
       <PayloadRedirects disableNotFound url={url} />
 
@@ -92,8 +92,8 @@ export default async function ReleasePage({ params: paramsPromise }: Args) {
 
       {/* Description */}
       {release.description && (
-        <section className="container mt-16 max-w-2xl">
-          <div className="prose dark:prose-invert max-w-none">
+        <section className="container mt-12">
+          <div className="prose dark:prose-invert">
             <RichText data={release.description} />
           </div>
         </section>

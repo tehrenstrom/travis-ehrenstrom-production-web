@@ -26,3 +26,6 @@ tmp/run-seed.ts
 tmp/inspect.ts
 tmp/fixups.ts
 tmp/del-demo-user.ts
+
+# Pre-change snapshots written by scripts/simplify-content.ts
+tmp/simplify-content-snapshot-*.json

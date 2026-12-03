@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
 
-import { cn } from '@/utilities/ui'
-import { Archivo, Space_Mono } from 'next/font/google'
+import { Newsreader } from 'next/font/google'
 import React from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
 import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
-import { SiteCaptureCTA } from '@/components/SiteCaptureCTA'
 import { StickyPlayer } from '@/components/StickyPlayer'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
@@ -20,27 +18,21 @@ import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 import { getDefaultDescription, getSiteName, normalizeTwitterHandle } from '@/utilities/seo'
 
-// Archivo variable font with the width axis: the wide "Archivo Expanded"
-// display face is this same family at font-stretch 125%.
-const sans = Archivo({
+// The whole site is set in one serif. Newsreader is designed for on-screen
+// reading and has an optical-size axis, so it holds up as body text and headings.
+const serif = Newsreader({
   subsets: ['latin'],
-  variable: '--font-archivo',
+  variable: '--font-serif',
   display: 'swap',
-  axes: ['wdth'],
-})
-
-const mono = Space_Mono({
-  subsets: ['latin'],
-  variable: '--font-space-mono',
-  display: 'swap',
-  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
 })
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
 
   return (
-    <html className={cn(sans.variable, mono.variable)} lang="en" suppressHydrationWarning>
+    <html className={serif.variable} lang="en" suppressHydrationWarning>
       <head>
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />
@@ -92,7 +84,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
           <Header />
           {children}
-          <SiteCaptureCTA />
           <Footer />
           <StickyPlayer />
         </Providers>

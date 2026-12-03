@@ -1,8 +1,8 @@
 import { getServerSideURL } from './getURL'
 
-const DEFAULT_SITE_NAME = 'Travis Ehrenstrom & TEB | Pacific Northwest Americana | Central Oregon'
+const DEFAULT_SITE_NAME = 'Travis Ehrenstrom'
 const DEFAULT_DESCRIPTION =
-  'Official site of Travis Ehrenstrom and the Travis Ehrenstrom Band (TEB) — Pacific Northwest Americana and jam-rock from Central Oregon. Tour dates, music, and news for both the solo and full-band shows.'
+  'Travis Ehrenstrom is a songwriter in Bend, Oregon, who plays on his own and with his band, TEB. Shows, records, and booking.'
 const DEFAULT_OG_IMAGE = '/teb-og.webp'
 
 type MediaLike = {

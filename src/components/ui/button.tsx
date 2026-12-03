@@ -3,16 +3,15 @@ import { Slot } from '@radix-ui/react-slot'
 import { type VariantProps, cva } from 'class-variance-authority'
 import * as React from 'react'
 
-/* Flat Swiss buttons: hover deepens color, press is a quiet scale — no lift, no glow. */
+/* Plain buttons: ink fill or a hairline outline. Hover just dims. */
 const buttonVariants = cva(
   [
     'inline-flex items-center justify-center whitespace-nowrap',
-    'text-sm font-semibold',
-    'rounded-md',
-    'transition-[background-color,border-color,color,transform] duration-fast ease-teb-out',
-    'active:scale-[.975]',
-    'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40',
-    'disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100',
+    'text-base font-normal',
+    'rounded-sm',
+    'transition-opacity duration-fast',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    'disabled:pointer-events-none disabled:opacity-50',
   ].join(' '),
   {
     defaultVariants: {
@@ -22,40 +21,19 @@ const buttonVariants = cva(
     variants: {
       size: {
         clear: '',
-        default: 'h-11 px-6',
-        icon: 'h-11 w-11',
-        lg: 'h-12 px-7 text-base',
+        default: 'h-10 px-5',
+        icon: 'h-10 w-10',
+        lg: 'h-11 px-6',
         sm: 'h-9 px-4 text-sm',
       },
       variant: {
-        default: [
-          'bg-primary text-primary-foreground',
-          'hover:bg-clay-600 dark:hover:bg-clay-300',
-        ].join(' '),
-        destructive: [
-          'bg-destructive text-destructive-foreground',
-          'hover:bg-destructive/90',
-        ].join(' '),
-        ghost: [
-          'text-foreground/80',
-          'hover:bg-secondary hover:text-foreground',
-        ].join(' '),
-        link: [
-          'text-primary underline-offset-2 decoration-1 decoration-primary/40',
-          'hover:underline hover:decoration-primary',
-        ].join(' '),
-        outline: [
-          'border-thin border-foreground/35 bg-transparent text-foreground',
-          'hover:bg-foreground/[0.07] hover:border-foreground/50',
-        ].join(' '),
-        secondary: [
-          'border-thin border-foreground/35 bg-transparent text-foreground',
-          'hover:bg-foreground/[0.07] hover:border-foreground/50',
-        ].join(' '),
-        accent: [
-          'bg-accent text-accent-foreground',
-          'hover:bg-gold-600 dark:hover:bg-gold-300',
-        ].join(' '),
+        default: 'bg-primary text-primary-foreground hover:opacity-80',
+        destructive: 'bg-destructive text-destructive-foreground hover:opacity-80',
+        ghost: 'text-foreground hover:text-muted-foreground',
+        link: 'text-foreground underline hover:text-muted-foreground',
+        outline: 'border border-foreground/30 text-foreground hover:border-foreground',
+        secondary: 'border border-foreground/30 text-foreground hover:border-foreground',
+        accent: 'bg-primary text-primary-foreground hover:opacity-80',
       },
     },
   },
