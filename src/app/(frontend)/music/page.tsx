@@ -4,8 +4,8 @@ import { PayloadRedirects } from '@/components/PayloadRedirects'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
-import { MusicPageClient } from '@/components/MusicPageClient'
-import type { PopularTrack, ReleaseCard } from '@/components/MusicPageClient'
+import { Discography } from '@/components/Discography'
+import type { ReleaseCard } from '@/components/Discography'
 import configPromise from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { draftMode } from 'next/headers'
@@ -45,65 +45,20 @@ export default async function MusicPage() {
     sort: '-releaseDate',
   })
 
-  const releasesWithBandcamp = releases.docs.filter((release) => Boolean(release.bandcampId))
-
-  // "Popular tracks" — editor-curated via the `featured` checkbox on tracklist rows.
-  let popularTracks: PopularTrack[] = []
-  for (const release of releasesWithBandcamp) {
-    const coverUrl = getCoverUrl(release)
-    release.tracklist?.forEach((track, index) => {
-      if (!track.featured) return
-      const trackNum = track.bandcampTrackNum ?? index + 1
-      popularTracks.push({
-        id: `${release.id}-${trackNum}`,
-        releaseId: String(release.id),
-        trackTitle: track.title,
-        releaseTitle: release.title,
-        duration: track.duration,
-        coverUrl,
-        bandcampId: release.bandcampId as string,
-        trackNum,
-      })
-    })
-  }
-  popularTracks = popularTracks.slice(0, 8)
-
-  // Fallback when nothing is flagged: opening track of the newest releases.
-  if (popularTracks.length === 0) {
-    popularTracks = releasesWithBandcamp
-      .filter((release) => release.tracklist && release.tracklist.length > 0)
-      .slice(0, 6)
-      .map((release) => {
-        const firstTrack = release.tracklist![0]
-        return {
-          id: `${release.id}-1`,
-          releaseId: String(release.id),
-          trackTitle: firstTrack.title,
-          releaseTitle: release.title,
-          duration: firstTrack.duration,
-          coverUrl: getCoverUrl(release),
-          bandcampId: release.bandcampId as string,
-          trackNum: 1,
-        }
-      })
-  }
-
   const releaseCards: ReleaseCard[] = releases.docs.map((release) => ({
     id: String(release.id),
     title: release.title,
     slug: release.slug ?? '',
     project: release.project ?? null,
-    isLive: release.isLive ?? null,
     year: getYear(release),
     coverUrl: getCoverUrl(release),
     coverAlt: getCover(release)?.alt || release.title,
-    bandcampId: release.bandcampId ?? null,
   }))
 
   const hasHero = Boolean(page?.hero?.type && page.hero.type !== 'none')
 
   return (
-    <article className="pt-16 pb-24">
+    <article>
       <PageClient />
       <PayloadRedirects disableNotFound url="/music" />
 
@@ -113,24 +68,12 @@ export default async function MusicPage() {
       {hasHero && page?.hero && <RenderHero {...page.hero} />}
       {page?.layout && <RenderBlocks blocks={page.layout} />}
 
-      {/* Page header (hero type 'none' means "no hero" — use the built-in head) */}
+      {/* hero type 'none' means "no hero": fall back to a plain page heading */}
       {!hasHero && (
-        <div className="container mt-12">
-          <div className="max-w-3xl">
-            <p className="mb-4 font-mono text-label uppercase text-primary">2007 — 2025</p>
-            <h1 className="font-display font-extrabold tracking-display text-display-lg md:text-display-xl">
-              Music
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              {
-                'Two decades of records — quiet acoustic folk under Travis’s own name, and the funky fusion-rock of TEB. Tap any cover to listen.'
-              }
-            </p>
-          </div>
-        </div>
+        <h1 className="container mb-10 text-3xl">Music</h1>
       )}
 
-      <MusicPageClient popularTracks={popularTracks} releases={releaseCards} />
+      <Discography releases={releaseCards} />
     </article>
   )
 }
@@ -153,7 +96,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateMeta({
     doc: result.docs?.[0] || null,
     fallbackTitle: 'Music',
-    fallbackDescription: 'Listen to releases from Travis Ehrenstrom Band (TEB).',
+    fallbackDescription: 'Records by Travis Ehrenstrom, solo and with TEB.',
     path: '/music',
   })
 }

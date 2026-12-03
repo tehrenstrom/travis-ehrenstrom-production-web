@@ -8,13 +8,11 @@ import { cn } from '@/utilities/ui'
 import { getClientSideURL } from '@/utilities/getURL'
 
 /**
- * Site-wide list-capture form. The list is the primary site-wide action, so this
- * component is intentionally self-contained: it POSTs straight to the existing
+ * Mailing-list signup form. Intentionally self-contained: it POSTs straight to the existing
  * /mailing-list/subscribe route (which forwards to the Google Sheet) and does not
  * depend on a Payload form being fetched, so it stays fast and droppable anywhere.
  *
- * City/state and phone are the routing + SMS data — kept visible, never behind a
- * disclosure. On success it fires the `mailing_list_signup` GTM event tagged with
+ * City and phone are optional (show routing and show-day texts). On success it fires the `mailing_list_signup` GTM event tagged with
  * `placement` so we can track conversions per location (hero, footer, /mailing-list…).
  */
 
@@ -79,7 +77,7 @@ export const CaptureForm: React.FC<CaptureFormProps> = ({
         if (!res.ok) {
           setError(
             data?.errors?.[0]?.message ??
-              "Sorry — we couldn't add you to the list just now. Please try again in a moment.",
+              "Sorry, that didn't go through. Please try again in a moment.",
           )
           return
         }
@@ -93,7 +91,7 @@ export const CaptureForm: React.FC<CaptureFormProps> = ({
         setHasSubmitted(true)
       } catch {
         setError(
-          "Sorry — we couldn't reach the server. Please check your connection and try again.",
+          "Sorry, that didn't go through. Please check your connection and try again.",
         )
       } finally {
         setIsLoading(false)
@@ -102,93 +100,72 @@ export const CaptureForm: React.FC<CaptureFormProps> = ({
     [email, location, phone, placement],
   )
 
-  return (
-    <div className={cn('w-full max-w-xl mx-auto', className)}>
-      {(heading || intro) && !hasSubmitted && (
-        <div className="mb-6 text-center">
-          {heading && <h2 className="font-display text-display-sm">{heading}</h2>}
-          {intro && <p className="mt-3 text-muted-foreground">{intro}</p>}
-        </div>
-      )}
+  const label = 'mb-1 block text-sm text-muted-foreground'
 
-      <div className="rounded-md border border-border bg-card p-4 lg:p-6">
-        {hasSubmitted ? (
-          <p className="text-center text-base" role="status">
-            Thanks for joining! We&rsquo;ll be in touch about new releases and shows.
-          </p>
-        ) : (
-          <form onSubmit={onSubmit} noValidate>
+  return (
+    <div className={cn('w-full', className)}>
+      {heading && <h2 className="mb-2 text-xl">{heading}</h2>}
+
+      {hasSubmitted ? (
+        <p role="status">Thanks, you&rsquo;re on the list.</p>
+      ) : (
+        <>
+          {intro && <p className="mb-6 text-muted-foreground">{intro}</p>}
+          <form className="max-w-md space-y-4" noValidate onSubmit={onSubmit}>
             {error && (
-              <div className="mb-4 text-sm text-destructive" role="alert">
+              <p className="text-sm text-destructive" role="alert">
                 {error}
-              </div>
+              </p>
             )}
 
-            <div className="mb-4">
-              <label
-                className="mb-1.5 block text-sm font-medium"
-                htmlFor={fieldId('email')}
-              >
-                Email <span className="text-destructive">*</span>
+            <div>
+              <label className={label} htmlFor={fieldId('email')}>
+                Email
               </label>
               <Input
                 autoComplete="email"
                 id={fieldId('email')}
                 inputMode="email"
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
                 required
                 type="email"
                 value={email}
               />
             </div>
 
-            <div className="mb-5 grid gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  className="mb-1.5 block text-sm font-medium"
-                  htmlFor={fieldId('location')}
-                >
-                  City, State
-                </label>
-                <Input
-                  autoComplete="address-level2"
-                  id={fieldId('location')}
-                  onChange={(e) => setLocation(e.target.value)}
-                  placeholder="So I know when I'm playing near you"
-                  type="text"
-                  value={location}
-                />
-              </div>
-              <div>
-                <label
-                  className="mb-1.5 block text-sm font-medium"
-                  htmlFor={fieldId('phone')}
-                >
-                  Phone
-                </label>
-                <Input
-                  autoComplete="tel"
-                  id={fieldId('phone')}
-                  inputMode="tel"
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="For show-day texts, if you want them"
-                  type="tel"
-                  value={phone}
-                />
-              </div>
+            <div>
+              <label className={label} htmlFor={fieldId('location')}>
+                City (optional)
+              </label>
+              <Input
+                autoComplete="address-level2"
+                id={fieldId('location')}
+                onChange={(e) => setLocation(e.target.value)}
+                type="text"
+                value={location}
+              />
+            </div>
+
+            <div>
+              <label className={label} htmlFor={fieldId('phone')}>
+                Phone, for a text on show days (optional)
+              </label>
+              <Input
+                autoComplete="tel"
+                id={fieldId('phone')}
+                inputMode="tel"
+                onChange={(e) => setPhone(e.target.value)}
+                type="tel"
+                value={phone}
+              />
             </div>
 
             <Button disabled={isLoading} type="submit" variant="default">
-              {isLoading ? 'Joining…' : 'Join the list'}
+              {isLoading ? 'Joining…' : 'Join'}
             </Button>
-
-            <p className="mt-3 text-sm text-muted-foreground">
-              No spam, just songs and shows. Unsubscribe anytime.
-            </p>
           </form>
-        )}
-      </div>
+        </>
+      )}
     </div>
   )
 }

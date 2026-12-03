@@ -17,15 +17,12 @@ const CONTACT_EMAIL = 'travisehrenstrom@gmail.com'
 
 export default function PrivacyPage() {
   return (
-    <div className="pt-24 pb-24">
+    <div>
       <PageClient />
       <div className="container">
-        <div className="max-w-3xl">
-          <p className="mb-4 font-mono text-label uppercase text-primary">Privacy</p>
-          <h1 className="font-display font-extrabold tracking-display text-display-lg md:text-display-xl">
-            Privacy policy for social-mcp
-          </h1>
-          <div className="mt-8 space-y-4 text-lg text-muted-foreground">
+        <div>
+          <h1 className="text-3xl">Privacy policy for social-mcp</h1>
+          <div className="mt-6 space-y-4">
             <p>
               social-mcp is a private tool used only by Travis Ehrenstrom. It reads his own YouTube
               channel statistics and the TEB Mailing List Google Sheet, read-only, to report
@@ -34,7 +31,7 @@ export default function PrivacyPage() {
             </p>
             <p>
               Questions:{' '}
-              <a className="text-primary underline" href={`mailto:${CONTACT_EMAIL}`}>
+              <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
             </p>

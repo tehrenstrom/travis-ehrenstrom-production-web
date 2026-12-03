@@ -11,7 +11,6 @@ import React, { cache } from 'react'
 import PageClient from './page.client'
 import { generateMeta } from '@/utilities/generateMeta'
 import { StructuredData } from '@/components/StructuredData'
-import { buttonVariants } from '@/components/ui/button'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -69,7 +68,7 @@ export default async function ShowPage({ params: paramsPromise }: Args) {
     .join(' · ')
 
   return (
-    <article className="pt-16 pb-24">
+    <article>
       <PageClient />
       <PayloadRedirects disableNotFound url={url} />
 
@@ -77,50 +76,24 @@ export default async function ShowPage({ params: paramsPromise }: Args) {
       <StructuredData doc={show} type="Event" />
 
       <div className="container">
-        <div className="max-w-3xl">
-          <p className="mb-4 font-mono text-label uppercase text-primary">Live show</p>
-          <h1 className="font-display font-extrabold tracking-display text-display-lg md:text-display-xl">
-            {show.title}
-          </h1>
-        </div>
-
-        {/* Ticket-style date card */}
-        <div className="mt-8 flex max-w-3xl flex-wrap items-center gap-6 rounded-md border border-border bg-card p-5 md:p-6">
-          {showDate && (
-            <div className="w-20 flex-none border-r border-border pr-6 text-center leading-none">
-              <p className="font-mono text-label-sm uppercase text-primary">{monthLabel}</p>
-              <p className="mt-1 font-display text-4xl font-extrabold tracking-display">
-                {dayLabel}
-              </p>
-              <p className="mt-1.5 font-mono text-2xs uppercase tracking-label text-muted-foreground">
-                {weekdayLabel}
-              </p>
-            </div>
-          )}
-          <div className="min-w-0 flex-1">
-            {locationParts && <p className="text-lg font-bold leading-snug">{locationParts}</p>}
-            {timeLabel && (
-              <p className="mt-1 font-mono text-label-sm uppercase text-muted-foreground">
-                {timeLabel}
-              </p>
-            )}
-          </div>
-          {show.ticketUrl && (
-            <a
-              className={buttonVariants({ size: 'default', variant: 'default' })}
-              href={show.ticketUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
+        <h1 className="text-3xl">{show.title}</h1>
+        <p className="mt-2 text-muted-foreground">
+          {[showDate && `${weekdayLabel}, ${monthLabel} ${dayLabel}`, timeLabel, locationParts]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
+        {show.ticketUrl && (
+          <p className="mt-4">
+            <a className="underline" href={show.ticketUrl} rel="noreferrer" target="_blank">
               Tickets
             </a>
-          )}
-        </div>
+          </p>
+        )}
       </div>
 
       {show.flyer && typeof show.flyer !== 'string' && (
         <div className="container mt-10">
-          <div className="max-w-3xl overflow-hidden rounded-md border border-border">
+          <div className="max-w-sm">
             <Media resource={show.flyer} />
           </div>
         </div>

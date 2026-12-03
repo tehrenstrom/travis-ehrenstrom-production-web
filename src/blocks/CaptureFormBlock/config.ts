@@ -17,7 +17,7 @@ export const CaptureFormBlock: Block = {
     {
       name: 'heading',
       type: 'text',
-      defaultValue: 'Stay in the loop',
+      defaultValue: 'Mailing list',
     },
     {
       name: 'intro',

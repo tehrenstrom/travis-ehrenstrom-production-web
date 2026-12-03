@@ -3,10 +3,9 @@
 @tailwind utilities;
 
 /* ============================================================
-   TEB — "Sun-faded 70s folk, set in Swiss"
-   Warm oat-cream paper + sepia ink, clay primary, gold accent.
-   Flat: color blocks and hairline rules do the lifting, not
-   drop shadows. Display type = Archivo stretched to 125%.
+   Minimal: ink on paper, one serif, a single narrow column.
+   No gradients, textures, shadows or display type. Hierarchy
+   comes from size, weight and space.
    ============================================================ */
 
 @layer base {
@@ -17,161 +16,85 @@
   h5,
   h6 {
     font-size: unset;
-    font-family: var(--font-archivo);
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 
   :root {
-    /* shadcn semantic vars — Sun (warm cream daylight) */
-    --background: 42 71% 93%; /* oat-50 #FAF3E2 canvas */
-    --foreground: 41 29% 17%; /* sepia-800 #38301F */
+    --background: 40 33% 98%; /* #FBFAF7 paper */
+    --foreground: 36 9% 11%; /* #1F1D1A ink */
 
-    --card: 45 100% 98%; /* paper #FFFCF3 */
-    --card-foreground: 35 30% 24%; /* sepia-700 #4E3F2A body ink */
+    --card: 40 33% 98%;
+    --card-foreground: 36 9% 11%;
 
-    --popover: 45 100% 98%;
-    --popover-foreground: 35 30% 24%;
+    --popover: 40 33% 98%;
+    --popover-foreground: 36 9% 11%;
 
-    --primary: 18 52% 52%; /* clay-500 #C56B45 */
-    --primary-foreground: 45 100% 98%; /* paper */
+    --primary: 36 9% 11%; /* ink: buttons and links use the text colour */
+    --primary-foreground: 40 33% 98%;
 
-    --secondary: 41 61% 89%; /* oat-100 #F4E9D2 sunken */
-    --secondary-foreground: 41 29% 17%;
+    --secondary: 40 18% 94%;
+    --secondary-foreground: 36 9% 11%;
 
-    --muted: 41 61% 89%;
-    --muted-foreground: 35 30% 32%; /* sepia-600 #6B5639 */
+    --muted: 40 18% 94%;
+    --muted-foreground: 36 6% 41%; /* #6F6A62, 5.2:1 on paper */
 
-    --accent: 39 65% 54%; /* gold-500 #D6A23E */
-    --accent-foreground: 38 33% 11%; /* sepia-900 */
+    --accent: 36 9% 11%;
+    --accent-foreground: 40 33% 98%;
 
-    --highlight: 41 69% 65%; /* gold-400 */
+    --highlight: 40 18% 94%;
 
-    --destructive: 12 59% 41%; /* deep clay #A8442B */
-    --destructive-foreground: 45 100% 98%;
+    --destructive: 6 60% 40%;
+    --destructive-foreground: 40 33% 98%;
 
-    --border: 42 25% 81%; /* sepia-800 @16% over oat (solid) */
-    --input: 45 11% 70%; /* sepia-800 @34% over paper (solid) */
-    --ring: 18 52% 52%; /* clay focus ring */
+    --border: 40 13% 88%;
+    --input: 40 8% 72%;
+    --ring: 36 9% 11%;
 
-    --radius: 6px; /* Swiss-modest */
+    --radius: 2px;
 
-    --success: 57 38% 31%; /* moss-600 */
-    --warning: 37 64% 45%; /* gold-600 */
-    --error: 12 59% 41%;
+    --success: 140 25% 30%;
+    --warning: 36 70% 35%;
+    --error: 6 60% 40%;
 
-    /* --- TEB raw palette (hex; use via Tailwind clay/gold/… scales) --- */
-    --paper: #fffcf3;
-    --oat-50: #faf3e2;
-    --oat-100: #f4e9d2;
-    --oat-200: #ebdbbc;
-    --oat-300: #dcc79f;
-    --sepia-400: #b59a72;
-    --sepia-500: #8c7350;
-    --sepia-600: #6b5639;
-    --sepia-700: #4e3f2a;
-    --sepia-800: #38301f;
-    --sepia-900: #261f13;
-    --clay-700: #97462a;
-    --clay-600: #b05636;
-    --clay-500: #c56b45;
-    --clay-400: #d68a68;
-    --clay-300: #e3ab8f;
-    --clay-200: #efcdbb;
-    --clay-100: #f7e5da;
-    --gold-600: #be852a;
-    --gold-500: #d6a23e;
-    --gold-400: #e3bb66;
-    --gold-300: #edd497;
-    --gold-200: #f5e7c4;
-    --rose-400: #d98c79;
-    --rose-300: #e9b2a2;
-
-    /* --- Signature gradients --- */
-    --sunset: linear-gradient(
-      180deg,
-      var(--clay-400) 0%,
-      var(--rose-300) 22%,
-      var(--gold-400) 48%,
-      var(--gold-200) 74%,
-      var(--oat-50) 100%
-    );
-    --sun-stripe: linear-gradient(
-      180deg,
-      var(--clay-500) 0 18%,
-      var(--clay-400) 18% 34%,
-      var(--gold-500) 34% 52%,
-      var(--gold-400) 52% 70%,
-      var(--gold-300) 70% 86%,
-      var(--oat-100) 86% 100%
-    );
-
-    /* --- Film grain (sun-faded texture overlay) --- */
-    --grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    --grain-opacity: 0.05;
-
-    /* --- Motion (mellow, slow cross-fades) --- */
-    --ease-out: cubic-bezier(0.22, 0.7, 0.3, 1);
-    --ease-inout: cubic-bezier(0.6, 0, 0.3, 1);
-    --dur-fast: 140ms;
-    --dur-base: 260ms;
-    --dur-slow: 480ms;
-
-    /* --- Type details --- */
-    --tracking-display: -0.02em;
-    --tracking-label: 0.18em;
-    --radius-arch: 999px 999px 0 0;
-
-    /* Back-compat alias (display face = stretched Archivo) */
-    --font-display: var(--font-archivo);
+    --font-display: var(--font-serif);
   }
 
   [data-theme='dark'] {
-    /* Dusk — warm sepia-dark */
-    --background: 38 33% 11%; /* sepia-900 #261F13 */
-    --foreground: 42 71% 93%; /* oat-50 */
+    --background: 30 6% 8%; /* #151413 */
+    --foreground: 45 12% 92%; /* #ECEBE7 */
 
-    --card: 40 35% 13%; /* #2E2616 */
-    --card-foreground: 41 61% 89%; /* oat-100 */
+    --card: 30 6% 8%;
+    --card-foreground: 45 12% 92%;
 
-    --popover: 40 35% 13%;
-    --popover-foreground: 41 61% 89%;
+    --popover: 30 6% 8%;
+    --popover-foreground: 45 12% 92%;
 
-    --primary: 19 57% 62%; /* clay-400 #D68A68 */
-    --primary-foreground: 38 33% 11%; /* sepia-900 */
+    --primary: 45 12% 92%;
+    --primary-foreground: 30 6% 8%;
 
-    --secondary: 38 40% 8%; /* #1C160C sunken */
-    --secondary-foreground: 42 71% 93%;
+    --secondary: 30 5% 13%;
+    --secondary-foreground: 45 12% 92%;
 
-    --muted: 39 33% 16%; /* #352C1B raised */
-    --muted-foreground: 36 31% 58%; /* sepia-400 #B59A72 */
+    --muted: 30 5% 13%;
+    --muted-foreground: 40 4% 58%; /* #9B978F */
 
-    --accent: 41 69% 65%; /* gold-400 #E3BB66 */
-    --accent-foreground: 38 33% 11%;
+    --accent: 45 12% 92%;
+    --accent-foreground: 30 6% 8%;
 
-    --highlight: 43 73% 76%; /* gold-300 */
+    --highlight: 30 5% 13%;
 
-    --destructive: 19 57% 62%;
-    --destructive-foreground: 38 33% 11%;
+    --destructive: 6 70% 62%;
+    --destructive-foreground: 30 6% 8%;
 
-    --border: 39 16% 24%; /* oat-50 @16% over sepia-900 (solid) */
-    --input: 42 13% 37%; /* oat-50 @30% over card (solid) */
-    --ring: 41 69% 65%; /* gold focus ring */
+    --border: 30 5% 18%;
+    --input: 30 4% 32%;
+    --ring: 45 12% 92%;
 
-    --success: 56 26% 52%; /* moss-400 */
-    --warning: 41 69% 65%;
-    --error: 19 57% 62%;
-
-    --grain-opacity: 0.07;
-
-    --sunset: linear-gradient(
-      180deg,
-      var(--clay-600) 0%,
-      var(--clay-700) 30%,
-      var(--sepia-800) 64%,
-      var(--sepia-900) 100%
-    );
+    --success: 140 25% 60%;
+    --warning: 40 70% 60%;
+    --error: 6 70% 62%;
   }
 }
 
@@ -181,35 +104,20 @@
   }
 
   body {
-    @apply bg-background text-foreground min-h-[100vh] flex flex-col font-sans;
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col font-sans antialiased;
     background-color: hsl(var(--background));
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  /* Film grain overlay — the "sun-faded" quality */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: var(--grain-opacity);
-    mix-blend-mode: multiply;
-    background-image: var(--grain-url);
-    background-size: 160px 160px;
-  }
-
-  [data-theme='dark'] body::before {
-    mix-blend-mode: overlay;
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
   }
 
   ::selection {
-    background: var(--gold-300);
-    color: var(--sepia-900);
-  }
-
-  [data-theme='dark'] ::selection {
-    background: var(--clay-500);
-    color: var(--oat-50);
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -232,65 +140,29 @@ html[data-theme='light'] {
   opacity: initial;
 }
 
-/* TEB helpers (ported from the design system's base.css) */
+/*
+ * Legacy helpers from the previous design. Some CMS blocks still reference
+ * these class names; they are kept as no-ops so nothing breaks while the
+ * visual treatment is gone.
+ */
 @layer components {
-  /* Wide Swiss display — pairs with the font-display Tailwind family */
-  .font-display,
-  .teb-display {
-    font-stretch: 125%;
-  }
-
-  .teb-display {
-    font-family: var(--font-archivo);
-    font-weight: 800;
-    letter-spacing: var(--tracking-display);
-    line-height: 1.04;
-  }
-
-  /* Mono eyebrow / kicker */
   .teb-kicker {
-    font-family: var(--font-space-mono);
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: hsl(var(--primary));
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
   }
 
-  /* Film grain texture block overlay */
-  .teb-grain {
-    position: relative;
+  .teb-display {
+    font-family: var(--font-serif);
+    font-weight: 500;
   }
 
-  .teb-grain::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: var(--grain-url);
-    background-size: 160px 160px;
-    opacity: 0.1;
-    mix-blend-mode: multiply;
-  }
-
-  [data-theme='dark'] .teb-grain::after {
-    mix-blend-mode: overlay;
-    opacity: 0.14;
-  }
-
-  /* Faded 70s sunset block */
-  .teb-sunset {
-    background: var(--sunset);
-  }
-
-  /* Banded horizon (poster motif) */
+  .teb-grain,
+  .teb-sunset,
   .teb-sunstripe {
-    background: var(--sun-stripe);
+    background: none;
   }
 
-  /* Sun-arch photo frame (rounded top) */
   .teb-arch {
-    border-radius: var(--radius-arch);
     overflow: hidden;
   }
 }
