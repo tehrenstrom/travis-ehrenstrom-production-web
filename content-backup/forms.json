@@ -1,7 +1,7 @@
 [
   {
     "createdAt": "2026-06-10T19:54:17.411Z",
-    "updatedAt": "2026-06-10T20:22:32.237Z",
+    "updatedAt": "2026-12-03T01:04:42.206Z",
     "title": "House Concert Inquiry",
     "fields": [
       {
@@ -37,7 +37,7 @@
         "id": "6a29c788209a2d3d24bb2578"
       }
     ],
-    "submitButtonLabel": "I want to host",
+    "submitButtonLabel": "Send",
     "confirmationType": "message",
     "confirmationMessage": {
       "root": {
@@ -52,7 +52,7 @@
                 "format": 0,
                 "mode": "normal",
                 "style": "",
-                "text": "Thanks — I read every note. I'll be in touch soon and we'll figure out an evening together.",
+                "text": "Thanks. I'll be in touch soon.",
                 "version": 1
               }
             ],
@@ -234,7 +234,7 @@
   },
   {
     "createdAt": "2026-06-10T04:12:47.389Z",
-    "updatedAt": "2026-06-10T04:15:50.158Z",
+    "updatedAt": "2026-12-03T01:04:42.427Z",
     "title": "Contact Form",
     "fields": [
       {
@@ -265,14 +265,14 @@
         "blockName": "message"
       }
     ],
-    "submitButtonLabel": "Send message",
+    "submitButtonLabel": "Send",
     "confirmationType": "message",
     "confirmationMessage": {
       "root": {
         "type": "root",
         "children": [
           {
-            "type": "heading",
+            "type": "paragraph",
             "children": [
               {
                 "type": "text",
@@ -280,14 +280,14 @@
                 "format": 0,
                 "mode": "normal",
                 "style": "",
-                "text": "Thanks for reaching out. We will get back to you soon.",
+                "text": "Thanks. I'll get back to you soon.",
                 "version": 1
               }
             ],
             "direction": "ltr",
             "format": "",
             "indent": 0,
-            "tag": "h2",
+            "textFormat": 0,
             "version": 1
           }
         ],

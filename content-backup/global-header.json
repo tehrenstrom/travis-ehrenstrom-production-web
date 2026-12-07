@@ -1,6 +1,6 @@
 {
   "createdAt": "2026-06-10T04:06:05.765Z",
-  "updatedAt": "2026-06-10T19:54:22.524Z",
+  "updatedAt": "2026-12-03T01:04:42.648Z",
   "globalType": "header",
   "navItems": [
     {
@@ -9,7 +9,7 @@
         "url": "/shows",
         "label": "Shows"
       },
-      "id": "6a29c0ee1038df37a1fa44ec"
+      "id": "6b10c02acf8fae091aea8496"
     },
     {
       "link": {
@@ -17,7 +17,7 @@
         "url": "/music",
         "label": "Music"
       },
-      "id": "6a29c0ee1038df37a1fa44ed"
+      "id": "6b10c02acf8fae091aea8497"
     },
     {
       "link": {
@@ -25,31 +25,15 @@
         "url": "/about",
         "label": "About"
       },
-      "id": "6a29c0ee1038df37a1fa44ee"
+      "id": "6b10c02acf8fae091aea8498"
     },
     {
       "link": {
         "type": "custom",
-        "url": "/posts",
-        "label": "News"
+        "url": "/contact",
+        "label": "Contact"
       },
-      "id": "6a29c0ee1038df37a1fa44ef"
-    },
-    {
-      "link": {
-        "type": "custom",
-        "url": "/booking",
-        "label": "Booking"
-      },
-      "id": "6a29c0ee1038df37a1fa44f0"
-    },
-    {
-      "link": {
-        "type": "custom",
-        "url": "/house-concerts",
-        "label": "House Concerts"
-      },
-      "id": "6a29c0ee1038df37a1fa44f1"
+      "id": "6b10c02acf8fae091aea8499"
     }
   ],
   "id": "6a28e2ad33e769766586c349"

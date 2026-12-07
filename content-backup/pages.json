@@ -1,10 +1,11 @@
 [
   {
     "createdAt": "2026-06-10T19:54:20.744Z",
-    "updatedAt": "2026-06-10T19:54:20.744Z",
-    "title": "Host a house concert",
+    "updatedAt": "2026-12-03T01:04:38.518Z",
+    "title": "House concerts",
     "hero": {
       "type": "lowImpact",
+      "kicker": null,
       "richText": {
         "root": {
           "type": "root",
@@ -18,7 +19,7 @@
                   "format": 0,
                   "mode": "normal",
                   "style": "",
-                  "text": "Host a house concert",
+                  "text": "House concerts",
                   "version": 1
                 }
               ],
@@ -35,14 +36,16 @@
           "version": 1
         }
       },
-      "links": []
+      "links": [],
+      "note": null,
+      "media": null
     },
     "layout": [
       {
         "blockType": "content",
         "columns": [
           {
-            "size": "twoThirds",
+            "size": "full",
             "richText": {
               "root": {
                 "type": "root",
@@ -56,7 +59,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Some of my favorite shows ever have been in living rooms and backyards. Twenty or thirty people, no stage, no PA half the time — just songs and the people you invited.",
+                        "text": "Some of my favorite shows have been in living rooms and backyards: twenty or thirty people, no stage, often no PA.",
                         "version": 1
                       }
                     ],
@@ -75,7 +78,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Here's how it works: you bring the people and the space, I bring the music. You invite your friends and neighbors, and we make an evening of it — we'll figure out what works when we talk.",
+                        "text": "You provide the space and invite your friends and neighbors. I bring the songs, and we work out the rest together.",
                         "version": 1
                       }
                     ],
@@ -94,7 +97,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "I handle the rest. If you've got a room, a porch, or a backyard in Oregon or anywhere in the Northwest, I'd love to come play it.",
+                        "text": "I'm glad to play anywhere in Oregon or the Northwest. Tell me where you are and what you have in mind.",
                         "version": 1
                       }
                     ],
@@ -111,55 +114,26 @@
                 "version": 1
               }
             },
+            "enableLink": false,
             "link": {
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6a29c0ec1038df37a1fa44e2"
+            "id": "6b10c026cf8fae091aea8479"
           }
         ],
-        "id": "6a29c0ec1038df37a1fa44e3"
+        "id": "6b10c026cf8fae091aea847a"
       },
       {
         "blockType": "formBlock",
         "form": "6a29c0e9f911f695b52b1f9f",
-        "enableIntro": true,
-        "introContent": {
-          "root": {
-            "type": "root",
-            "children": [
-              {
-                "type": "paragraph",
-                "children": [
-                  {
-                    "type": "text",
-                    "detail": 0,
-                    "format": 0,
-                    "mode": "normal",
-                    "style": "",
-                    "text": "Tell me roughly where you are and what you're imagining — I read every note.",
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "format": "",
-                "indent": 0,
-                "textFormat": 0,
-                "version": 1
-              }
-            ],
-            "direction": "ltr",
-            "format": "",
-            "indent": 0,
-            "version": 1
-          }
-        },
-        "id": "6a29c0ec1038df37a1fa44e4"
+        "enableIntro": false,
+        "id": "6b10c026cf8fae091aea847b"
       }
     ],
     "meta": {
-      "title": "Host a house concert — Travis Ehrenstrom",
-      "description": "Host a Travis Ehrenstrom house concert in Oregon or the Pacific Northwest. You bring the people, he brings the songs."
+      "title": "House concerts",
+      "description": "Host a Travis Ehrenstrom house concert in Oregon or the Northwest."
     },
     "generateSlug": false,
     "slug": "house-concerts",
@@ -168,11 +142,11 @@
   },
   {
     "createdAt": "2026-06-10T19:54:20.343Z",
-    "updatedAt": "2026-06-10T19:54:20.343Z",
-    "title": "TEB Press Kit",
+    "updatedAt": "2026-12-03T01:04:39.042Z",
+    "title": "TEB press kit",
     "hero": {
       "type": "lowImpact",
-      "kicker": "Booking & press",
+      "kicker": null,
       "richText": {
         "root": {
           "type": "root",
@@ -195,165 +169,9 @@
               "indent": 0,
               "tag": "h1",
               "version": 1
-            }
-          ],
-          "direction": "ltr",
-          "format": "",
-          "indent": 0,
-          "version": 1
-        }
-      },
-      "links": []
-    },
-    "layout": [
-      {
-        "blockType": "content",
-        "columns": [
-          {
-            "size": "twoThirds",
-            "richText": {
-              "root": {
-                "type": "root",
-                "children": [
-                  {
-                    "type": "paragraph",
-                    "children": [
-                      {
-                        "type": "text",
-                        "detail": 0,
-                        "format": 0,
-                        "mode": "normal",
-                        "style": "",
-                        "text": "TEB is what happens when five longtime friends from Bend, Oregon stop rehearsing and start listening to each other. Travis Ehrenstrom writes the songs — folk storytelling at the core — and the band takes them somewhere new every night: funk, jam-rock, and the kind of improvised detours that only come from a decade of playing together.",
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "textFormat": 0,
-                    "version": 1
-                  },
-                  {
-                    "type": "paragraph",
-                    "children": [
-                      {
-                        "type": "text",
-                        "detail": 0,
-                        "format": 0,
-                        "mode": "normal",
-                        "style": "",
-                        "text": "The lineup: Travis Ehrenstrom (vocals, guitar), Patrick Pearsall (bass, vocals), Conner Bennett (lead guitar), Patrick Ondrozeck (keys), and Kyle Pickard (drums).",
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "textFormat": 0,
-                    "version": 1
-                  },
-                  {
-                    "type": "paragraph",
-                    "children": [
-                      {
-                        "type": "text",
-                        "detail": 0,
-                        "format": 0,
-                        "mode": "normal",
-                        "style": "",
-                        "text": "What started as brewery stands around Central Oregon has grown into festival slots at Sisters Folk Festival, 4 Peaks, Cascade Equinox, Bend's Fall Festival, and Cruxapalooza, plus albums including Something on the Surface (2018), Hollinshead (2023), and Lady Luck (2024) — the last one recorded live in a living room to bottle what the band does on stage.",
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "textFormat": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "format": "",
-                "indent": 0,
-                "version": 1
-              }
             },
-            "link": {
-              "type": "reference",
-              "appearance": "default"
-            },
-            "id": "6a29c0ec1038df37a1fa44d9"
-          }
-        ],
-        "id": "6a29c0ec1038df37a1fa44da"
-      },
-      {
-        "blockType": "pressQuotes",
-        "heading": "",
-        "quotes": [
-          {
-            "quote": "Every time I play with those guys, there's a moment where it's just like — whoa, I can't believe we just did that.",
-            "attribution": "Travis Ehrenstrom",
-            "source": "That's the show.",
-            "id": "6a29c0ec1038df37a1fa44db"
-          }
-        ],
-        "recentPress": [],
-        "id": "6a29c0ec1038df37a1fa44dc"
-      },
-      {
-        "blockType": "fastFacts",
-        "heading": "Fast facts",
-        "facts": [
-          {
-            "label": "Format",
-            "value": "Five-piece (guitar/vocals, lead guitar, bass, keys, drums)",
-            "id": "6a29c0ec1038df37a1fa44dd"
-          },
-          {
-            "label": "Genre",
-            "value": "Jam-rock Americana / funk-folk",
-            "id": "6a29c0ec1038df37a1fa44de"
-          },
-          {
-            "label": "Home market",
-            "value": "Bend / Central Oregon",
-            "id": "6a29c0ec1038df37a1fa44df"
-          },
-          {
-            "label": "Best rooms",
-            "value": "Festivals, breweries, clubs, theatres, after-parties",
-            "id": "6a29c0ec1038df37a1fa44e0"
-          }
-        ],
-        "downloads": [],
-        "contactEmail": "travisehrenstrom@gmail.com",
-        "id": "6a29c0ec1038df37a1fa44e1"
-      }
-    ],
-    "meta": {
-      "title": "Book TEB — Travis Ehrenstrom Band",
-      "description": "Book TEB — five-piece jam-rock Americana from Bend, Oregon. Festivals, breweries, big rooms. EPK, photos, video, stage plot."
-    },
-    "generateSlug": false,
-    "slug": "booking-teb",
-    "_status": "published",
-    "id": "6a29c0ecf911f695b52b1ff4"
-  },
-  {
-    "createdAt": "2026-06-10T19:54:19.925Z",
-    "updatedAt": "2026-06-10T19:54:19.925Z",
-    "title": "Solo Press Kit",
-    "hero": {
-      "type": "lowImpact",
-      "kicker": "Booking & press",
-      "richText": {
-        "root": {
-          "type": "root",
-          "children": [
             {
-              "type": "heading",
+              "type": "paragraph",
               "children": [
                 {
                   "type": "text",
@@ -361,14 +179,14 @@
                   "format": 0,
                   "mode": "normal",
                   "style": "",
-                  "text": "Travis Ehrenstrom — solo",
+                  "text": "Press kit for the band",
                   "version": 1
                 }
               ],
               "direction": "ltr",
               "format": "",
               "indent": 0,
-              "tag": "h1",
+              "textFormat": 0,
               "version": 1
             }
           ],
@@ -378,14 +196,16 @@
           "version": 1
         }
       },
-      "links": []
+      "links": [],
+      "note": null,
+      "media": null
     },
     "layout": [
       {
         "blockType": "content",
         "columns": [
           {
-            "size": "twoThirds",
+            "size": "full",
             "richText": {
               "root": {
                 "type": "root",
@@ -399,7 +219,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Travis Ehrenstrom is a singer-songwriter from Sisters, Oregon, who has spent two decades writing songs about connection, nature, and the shared human experience. He learned the craft early — from folk festivals and from artists like Kelly Joe Phelps, Meg Hutchinson, and Willy Porter — and grew up on the songwriters who still shape his work: John Prine, Jackson Browne, Joni Mitchell, Bob Dylan.",
+                        "text": "TEB is a five-piece band from Bend, Oregon. Travis Ehrenstrom writes the songs, rooted in folk, and the band stretches them out with funk and jam-rock, a little differently every night.",
                         "version": 1
                       }
                     ],
@@ -418,7 +238,80 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "As a solo performer he works close to the audience: warm tenor voice, plain-spoken lyrics, rooms quiet enough to hear them. He has played everywhere from house concerts to Sisters Folk Festival, 4 Peaks, and Cascade Equinox, and has shared stages with The Head and The Heart, Jackson Browne, David Ramirez, The Mother Hips, Goose, Leftover Salmon, and The Brothers Comatose. His songwriting earned an Honorable Mention in the Telluride Troubadour competition.",
+                        "text": "The lineup is Travis Ehrenstrom (vocals, guitar), Patrick Pearsall (bass, vocals), Conner Bennett (lead guitar), Patrick Ondrozeck (keys), and Kyle Pickard (drums).",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "The band started out playing breweries around Central Oregon and has since played Sisters Folk Festival, 4 Peaks, Cascade Equinox, Bend's Fall Festival, and Cruxapalooza. Records include ",
+                        "version": 1
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 2,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Something on the Surface",
+                        "version": 1
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": " (2018), ",
+                        "version": 1
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 2,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Hollinshead",
+                        "version": 1
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": " (2023), and ",
+                        "version": 1
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 2,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Lady Luck",
+                        "version": 1
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": " (2024), recorded live in a living room.",
                         "version": 1
                       }
                     ],
@@ -435,60 +328,62 @@
                 "version": 1
               }
             },
+            "enableLink": false,
             "link": {
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6a29c0eb1038df37a1fa44d2"
+            "id": "6b10c027cf8fae091aea847c"
           }
         ],
-        "id": "6a29c0eb1038df37a1fa44d3"
+        "id": "6b10c027cf8fae091aea847d"
       },
       {
         "blockType": "fastFacts",
-        "heading": "Fast facts",
+        "heading": "Details",
         "facts": [
           {
             "label": "Format",
-            "value": "Solo acoustic (guitar + vocals); duo available on request",
-            "id": "6a29c0eb1038df37a1fa44d4"
+            "value": "Five-piece: vocals and guitar, lead guitar, bass, keys, drums",
+            "id": "6b10c027cf8fae091aea847e"
           },
           {
             "label": "Genre",
-            "value": "Folk / Americana singer-songwriter",
-            "id": "6a29c0eb1038df37a1fa44d5"
+            "value": "Americana, jam-rock, funk",
+            "id": "6b10c027cf8fae091aea847f"
           },
           {
-            "label": "Home market",
-            "value": "Bend / Central Oregon",
-            "id": "6a29c0eb1038df37a1fa44d6"
+            "label": "Based in",
+            "value": "Bend, Oregon",
+            "id": "6b10c027cf8fae091aea8480"
           },
           {
-            "label": "Best rooms",
-            "value": "Listening rooms, theatres, house concerts, festival side stages",
-            "id": "6a29c0eb1038df37a1fa44d7"
+            "label": "Rooms",
+            "value": "Festivals, breweries, clubs, theatres, after-parties",
+            "id": "6b10c027cf8fae091aea8481"
           }
         ],
         "downloads": [],
         "contactEmail": "travisehrenstrom@gmail.com",
-        "id": "6a29c0eb1038df37a1fa44d8"
+        "id": "6b10c027cf8fae091aea8482"
       }
     ],
     "meta": {
-      "title": "Book Travis Ehrenstrom — Solo",
-      "description": "Book Travis Ehrenstrom — folk singer-songwriter from Central Oregon. Listening rooms, theatres, house concerts. EPK, photos, video, one-sheet."
+      "title": "TEB press kit",
+      "description": "Press kit for TEB, a five-piece band from Bend, Oregon, led by songwriter Travis Ehrenstrom."
     },
     "generateSlug": false,
-    "slug": "booking-solo",
+    "slug": "booking-teb",
     "_status": "published",
-    "id": "6a29c0ebf911f695b52b1fec"
+    "id": "6a29c0ecf911f695b52b1ff4"
   },
   {
-    "createdAt": "2026-06-10T04:37:03.893Z",
-    "updatedAt": "2026-06-10T23:59:45.352Z",
-    "title": "Booking & Press",
+    "createdAt": "2026-06-10T19:54:19.925Z",
+    "updatedAt": "2026-12-03T01:04:39.452Z",
+    "title": "Solo press kit",
     "hero": {
       "type": "lowImpact",
+      "kicker": null,
       "richText": {
         "root": {
           "type": "root",
@@ -502,7 +397,7 @@
                   "format": 0,
                   "mode": "normal",
                   "style": "",
-                  "text": "Booking & Press",
+                  "text": "Travis Ehrenstrom",
                   "version": 1
                 }
               ],
@@ -521,7 +416,7 @@
                   "format": 0,
                   "mode": "normal",
                   "style": "",
-                  "text": "Two acts, one songwriter. Pick the kit you need — or just write to us and we'll point you the right way.",
+                  "text": "Press kit for solo shows",
                   "version": 1
                 }
               ],
@@ -538,42 +433,16 @@
           "version": 1
         }
       },
-      "links": []
+      "links": [],
+      "note": null,
+      "media": null
     },
     "layout": [
-      {
-        "blockType": "choiceCards",
-        "cards": [
-          {
-            "title": "Travis Ehrenstrom — solo",
-            "tag": "Solo",
-            "body": "Intimate folk for listening rooms, theatres, festivals, and house concerts.",
-            "link": {
-              "type": "custom",
-              "url": "/booking/solo",
-              "label": "Solo press kit"
-            },
-            "id": "6a29c0eb1038df37a1fa44cd"
-          },
-          {
-            "title": "TEB",
-            "tag": "TEB",
-            "body": "Five-piece jam-rock Americana for festivals, breweries, and big rooms.",
-            "link": {
-              "type": "custom",
-              "url": "/booking/teb",
-              "label": "TEB press kit"
-            },
-            "id": "6a29c0eb1038df37a1fa44ce"
-          }
-        ],
-        "id": "6a29c0eb1038df37a1fa44cf"
-      },
       {
         "blockType": "content",
         "columns": [
           {
-            "size": "twoThirds",
+            "size": "full",
             "richText": {
               "root": {
                 "type": "root",
@@ -587,7 +456,26 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Looking for music to license? Every song is one-stop — master and publishing cleared with one signature. Write to travisehrenstrom@gmail.com.",
+                        "text": "Travis Ehrenstrom is a singer-songwriter from Sisters, Oregon, who has written songs about connection and nature for two decades. He learned at folk festivals and from players like Kelly Joe Phelps, Meg Hutchinson, and Willy Porter, and grew up on John Prine, Jackson Browne, Joni Mitchell, and Bob Dylan.",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Solo, it is his tenor voice and a guitar, in rooms quiet enough to hear the words. He has played house concerts, Sisters Folk Festival, 4 Peaks, and Cascade Equinox, and shared stages with The Head and the Heart, Jackson Browne, David Ramirez, The Mother Hips, Goose, Leftover Salmon, and The Brothers Comatose. His songwriting earned an Honorable Mention in the Telluride Troubadour competition.",
                         "version": 1
                       }
                     ],
@@ -604,31 +492,62 @@
                 "version": 1
               }
             },
+            "enableLink": false,
             "link": {
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6a29c0eb1038df37a1fa44d0"
+            "id": "6b10c027cf8fae091aea8483"
           }
         ],
-        "id": "6a29c0eb1038df37a1fa44d1"
+        "id": "6b10c027cf8fae091aea8484"
+      },
+      {
+        "blockType": "fastFacts",
+        "heading": "Details",
+        "facts": [
+          {
+            "label": "Format",
+            "value": "Solo acoustic, guitar and voice. Duo on request.",
+            "id": "6b10c027cf8fae091aea8485"
+          },
+          {
+            "label": "Genre",
+            "value": "Folk, Americana",
+            "id": "6b10c027cf8fae091aea8486"
+          },
+          {
+            "label": "Based in",
+            "value": "Bend, Oregon",
+            "id": "6b10c027cf8fae091aea8487"
+          },
+          {
+            "label": "Rooms",
+            "value": "Listening rooms, theatres, house concerts, festival side stages",
+            "id": "6b10c027cf8fae091aea8488"
+          }
+        ],
+        "downloads": [],
+        "contactEmail": "travisehrenstrom@gmail.com",
+        "id": "6b10c027cf8fae091aea8489"
       }
     ],
     "meta": {
-      "title": "Booking & Press — Travis Ehrenstrom & TEB",
-      "description": "Booking and press for Travis Ehrenstrom (solo folk) and TEB (five-piece jam-rock Americana) from Bend, Oregon. Press kits, photos, and contact."
+      "title": "Solo press kit",
+      "description": "Press kit for Travis Ehrenstrom, singer-songwriter from Sisters, Oregon: solo acoustic shows for listening rooms, theatres, house concerts and festivals."
     },
     "generateSlug": false,
-    "slug": "booking",
+    "slug": "booking-solo",
     "_status": "published",
-    "id": "6a28e9ef45bbe4258b3f0612"
+    "id": "6a29c0ebf911f695b52b1fec"
   },
   {
-    "createdAt": "2026-06-10T04:34:30.076Z",
-    "updatedAt": "2026-06-10T19:54:18.914Z",
-    "title": "Stay in the loop",
+    "createdAt": "2026-06-10T04:37:03.893Z",
+    "updatedAt": "2026-12-03T02:02:18.822Z",
+    "title": "Booking",
     "hero": {
       "type": "lowImpact",
+      "kicker": null,
       "richText": {
         "root": {
           "type": "root",
@@ -642,7 +561,7 @@
                   "format": 0,
                   "mode": "normal",
                   "style": "",
-                  "text": "Stay in the loop",
+                  "text": "Booking",
                   "version": 1
                 }
               ],
@@ -659,14 +578,16 @@
           "version": 1
         }
       },
-      "links": []
+      "links": [],
+      "note": null,
+      "media": null
     },
     "layout": [
       {
         "blockType": "content",
         "columns": [
           {
-            "size": "twoThirds",
+            "size": "full",
             "richText": {
               "root": {
                 "type": "root",
@@ -680,7 +601,141 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Thanks for coming out tonight. If you want to know when we're playing next, leave your info — every show gets announced here first, and that's all this is.",
+                        "text": "For booking and press, email ",
+                        "version": 1
+                      },
+                      {
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "travisehrenstrom@gmail.com",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "mailto:travisehrenstrom@gmail.com"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": ".",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "There are press kits for ",
+                        "version": 1
+                      },
+                      {
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "solo shows",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "/booking/solo"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": " and for ",
+                        "version": 1
+                      },
+                      {
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "TEB",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "/booking/teb"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": ".",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Looking for music to license? Every song is one-stop: master and publishing cleared with one signature.",
                         "version": 1
                       }
                     ],
@@ -697,27 +752,125 @@
                 "version": 1
               }
             },
+            "enableLink": false,
             "link": {
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6a29c0ea1038df37a1fa44ca"
+            "id": "6b10cdaa40a33e09fbe68e33"
           }
         ],
-        "id": "6a29c0ea1038df37a1fa44cb"
-      },
-      {
-        "blockType": "captureForm",
-        "heading": "Stay in the loop",
-        "intro": "Every show and every song lands here first. If you want to know when we're playing near you, this is the spot. I'd love to have you.",
-        "placement": "list_page",
-        "background": "plain",
-        "id": "6a29c0ea1038df37a1fa44cc"
+        "id": "6b10cdaa40a33e09fbe68e34"
       }
     ],
     "meta": {
-      "title": "Stay in the loop — Travis Ehrenstrom & TEB",
-      "description": "Join the Travis Ehrenstrom & TEB mailing list — every show and every song, announced here first."
+      "title": "Booking",
+      "description": "Booking and press for Travis Ehrenstrom, solo and with TEB."
+    },
+    "generateSlug": false,
+    "slug": "booking",
+    "_status": "published",
+    "id": "6a28e9ef45bbe4258b3f0612"
+  },
+  {
+    "createdAt": "2026-06-10T04:34:30.076Z",
+    "updatedAt": "2026-12-03T01:04:40.269Z",
+    "title": "Mailing list",
+    "hero": {
+      "type": "lowImpact",
+      "kicker": null,
+      "richText": {
+        "root": {
+          "type": "root",
+          "children": [
+            {
+              "type": "heading",
+              "children": [
+                {
+                  "type": "text",
+                  "detail": 0,
+                  "format": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "text": "Mailing list",
+                  "version": 1
+                }
+              ],
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "tag": "h1",
+              "version": 1
+            }
+          ],
+          "direction": "ltr",
+          "format": "",
+          "indent": 0,
+          "version": 1
+        }
+      },
+      "links": [],
+      "note": null,
+      "media": null
+    },
+    "layout": [
+      {
+        "blockType": "content",
+        "columns": [
+          {
+            "size": "full",
+            "richText": {
+              "root": {
+                "type": "root",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Thanks for coming out. Leave your email and I'll let you know when I'm playing next.",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "version": 1
+              }
+            },
+            "enableLink": false,
+            "link": {
+              "type": "reference",
+              "appearance": "default"
+            },
+            "id": "6b10c028cf8fae091aea848c"
+          }
+        ],
+        "id": "6b10c028cf8fae091aea848d"
+      },
+      {
+        "blockType": "captureForm",
+        "heading": "",
+        "intro": "",
+        "placement": "list_page",
+        "background": "plain",
+        "id": "6b10c028cf8fae091aea848e"
+      }
+    ],
+    "meta": {
+      "title": "Mailing list",
+      "description": "Get an email when Travis Ehrenstrom has a new show or new music."
     },
     "generateSlug": false,
     "slug": "mailing-list",
@@ -726,11 +879,11 @@
   },
   {
     "createdAt": "2026-06-10T04:12:47.900Z",
-    "updatedAt": "2026-06-10T20:22:32.850Z",
+    "updatedAt": "2026-12-03T01:04:40.884Z",
     "title": "About",
     "hero": {
       "type": "lowImpact",
-      "kicker": "The band",
+      "kicker": null,
       "richText": {
         "root": {
           "type": "root",
@@ -761,37 +914,20 @@
           "version": 1
         }
       },
-      "links": []
+      "links": [],
+      "note": null,
+      "media": null
     },
     "layout": [
       {
         "blockType": "content",
         "columns": [
           {
-            "size": "twoThirds",
+            "size": "full",
             "richText": {
               "root": {
                 "type": "root",
                 "children": [
-                  {
-                    "type": "heading",
-                    "children": [
-                      {
-                        "type": "text",
-                        "detail": 0,
-                        "format": 0,
-                        "mode": "normal",
-                        "style": "",
-                        "text": "The Story",
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "tag": "h2",
-                    "version": 1
-                  },
                   {
                     "type": "paragraph",
                     "children": [
@@ -801,7 +937,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "TEB is a five-piece Americana and jam-rock band from Bend, Oregon, led by songwriter Travis Ehrenstrom. Their original songs blend folk storytelling with funk and jam-band grooves — campfire warmth with enough improvisation to make every show different from the last.",
+                        "text": "I grew up in Sisters, Oregon, and started playing guitar at fourteen. Before I finished high school I was opening for the Blind Boys of Alabama at Les Schwab Amphitheater.",
                         "version": 1
                       }
                     ],
@@ -820,7 +956,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Travis grew up in Sisters, Oregon, picked up a guitar at fourteen, and was opening for the Blind Boys of Alabama at Les Schwab Amphitheater before he finished high school. The years that followed took him across the country: national tours as a solo artist and multi-instrumentalist, a stint in Seattle playing in Noah Gundersen’s band The Courage, and stages shared with Josh Ritter, The Head and the Heart, and Portugal. The Man. His 2013 solo record ",
+                        "text": "After that I toured the country, solo and as a multi-instrumentalist, and spent a stretch in Seattle playing in Noah Gundersen's band, The Courage. I shared stages with Josh Ritter, The Head and the Heart, and Portugal. The Man. My 2013 record, ",
                         "version": 1
                       },
                       {
@@ -838,7 +974,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": " earned acclaim as one of Central Oregon’s top releases of the year.",
+                        "text": ", was one of Central Oregon's top releases that year.",
                         "version": 1
                       }
                     ],
@@ -857,7 +993,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "In 2017, Travis came home to Bend and assembled a band of longtime friends — Patrick Pearsall on bass, Kyle Pickard on drums, Conner Bennett on lead guitar, and Patrick Ondrozeck on keys. The lineup hit its stride with the 2018 album ",
+                        "text": "In 2017 I came home to Bend and started TEB with friends: Patrick Pearsall on bass, Conner Bennett on guitar, Patrick Ondrozeck on keys, and Kyle Pickard on drums. We made ",
                         "version": 1
                       },
                       {
@@ -875,7 +1011,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": " and became a fixture of the Pacific Northwest festival circuit, with appearances at Sisters Folk Festival, 4 Peaks, and Cascade Equinox. A steady run of releases followed, including ",
+                        "text": " (2018), ",
                         "version": 1
                       },
                       {
@@ -893,7 +1029,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": " (2023) and ",
+                        "text": " (2023), and ",
                         "version": 1
                       },
                       {
@@ -911,7 +1047,136 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": " (2024), recorded live in a living room to capture the band’s on-stage chemistry.",
+                        "text": " (2024), which we recorded live in a living room. We play around the Northwest, including Sisters Folk Festival, 4 Peaks, and Cascade Equinox.",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
+                  }
+                ],
+                "direction": "ltr",
+                "format": "",
+                "indent": 0,
+                "version": 1
+              }
+            },
+            "enableLink": false,
+            "link": {
+              "type": "reference",
+              "appearance": "default"
+            },
+            "id": "6b10c028cf8fae091aea848f"
+          }
+        ],
+        "id": "6b10c028cf8fae091aea8490"
+      }
+    ],
+    "meta": {
+      "title": "About",
+      "description": "Travis Ehrenstrom grew up in Sisters, Oregon, and plays solo and with his Bend band, TEB."
+    },
+    "generateSlug": false,
+    "slug": "about",
+    "_status": "published",
+    "id": "6a28e43f17067db2a6d317ab"
+  },
+  {
+    "createdAt": "2026-06-10T04:12:47.899Z",
+    "updatedAt": "2026-12-03T02:02:19.252Z",
+    "title": "Contact",
+    "hero": {
+      "type": "lowImpact",
+      "kicker": null,
+      "richText": {
+        "root": {
+          "type": "root",
+          "children": [
+            {
+              "type": "heading",
+              "children": [
+                {
+                  "type": "text",
+                  "detail": 0,
+                  "format": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "text": "Contact",
+                  "version": 1
+                }
+              ],
+              "direction": "ltr",
+              "format": "",
+              "indent": 0,
+              "tag": "h1",
+              "version": 1
+            }
+          ],
+          "direction": "ltr",
+          "format": "",
+          "indent": 0,
+          "version": 1
+        }
+      },
+      "links": [],
+      "note": null,
+      "media": null
+    },
+    "layout": [
+      {
+        "blockType": "content",
+        "columns": [
+          {
+            "size": "full",
+            "richText": {
+              "root": {
+                "type": "root",
+                "children": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Email me at ",
+                        "version": 1
+                      },
+                      {
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "travisehrenstrom@gmail.com",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "mailto:travisehrenstrom@gmail.com"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": ", or use the form below.",
                         "version": 1
                       }
                     ],
@@ -930,17 +1195,31 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "The next chapter arrives this winter with ",
+                        "text": "For booking, here are the press kits for ",
                         "version": 1
                       },
                       {
-                        "type": "text",
-                        "detail": 0,
-                        "format": 2,
-                        "mode": "normal",
-                        "style": "",
-                        "text": "There Is Only Now",
-                        "version": 1
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "solo shows",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "/booking/solo"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
                       },
                       {
                         "type": "text",
@@ -948,7 +1227,39 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": ", a new full-length solo album from Travis due out in late 2026. Whether it’s an intimate solo set or a full-band festival throwdown, the music stays anchored in the same place it started: community, the Pacific Northwest, and a whole lot of heart.",
+                        "text": " and ",
+                        "version": 1
+                      },
+                      {
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "TEB",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "/booking/teb"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": ".",
                         "version": 1
                       }
                     ],
@@ -965,172 +1276,26 @@
                 "version": 1
               }
             },
+            "enableLink": false,
             "link": {
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6a29c788209a2d3d24bb257a"
+            "id": "6b10cdab40a33e09fbe68e35"
           }
         ],
-        "id": "6a29c788209a2d3d24bb257b"
-      },
-      {
-        "blockType": "teamGrid",
-        "heading": "The Lineup",
-        "subheading": "Meet the Band",
-        "members": [
-          {
-            "name": "Travis Ehrenstrom",
-            "role": "Vocals / Guitar / Strings",
-            "hometown": "Sisters, OR",
-            "yearsActive": "2004–Present",
-            "funFact": "50 states, 50 songs",
-            "number": "01",
-            "id": "6a28e4f9839753bd778d1eed"
-          },
-          {
-            "name": "Patrick Pearsall",
-            "role": "Bass / Vocals",
-            "hometown": "Bend, OR",
-            "yearsActive": "2017–Present",
-            "funFact": "The groove anchor",
-            "number": "02",
-            "id": "6a28e4f9839753bd778d1eee"
-          },
-          {
-            "name": "Conner Bennett",
-            "role": "Lead Guitar",
-            "hometown": "Bend, OR",
-            "yearsActive": "2017–Present",
-            "funFact": "Solo wizard",
-            "number": "03",
-            "id": "6a28e4f9839753bd778d1eef"
-          },
-          {
-            "name": "Patrick Ondrozeck",
-            "role": "Keys",
-            "hometown": "Bend, OR",
-            "yearsActive": "2017–Present",
-            "funFact": "Textural magic",
-            "number": "04",
-            "id": "6a28e4f9839753bd778d1ef0"
-          },
-          {
-            "name": "Kyle Pickard",
-            "role": "Drums",
-            "hometown": "Bend, OR",
-            "yearsActive": "2017–Present",
-            "funFact": "Pocket master",
-            "number": "05",
-            "id": "6a28e4f9839753bd778d1ef1"
-          }
-        ],
-        "layout": "baseballCards",
-        "id": "6a28e4f9839753bd778d1ef2"
-      }
-    ],
-    "meta": {
-      "title": "About",
-      "description": "TEB is a five-piece Americana and jam-rock band from Bend, Oregon, led by songwriter Travis Ehrenstrom — folk storytelling with funk and jam-band grooves, live across the Pacific Northwest."
-    },
-    "generateSlug": false,
-    "slug": "about",
-    "_status": "published",
-    "id": "6a28e43f17067db2a6d317ab"
-  },
-  {
-    "createdAt": "2026-06-10T04:12:47.899Z",
-    "updatedAt": "2026-06-10T19:54:21.992Z",
-    "title": "Say hello",
-    "hero": {
-      "type": "lowImpact",
-      "richText": {
-        "root": {
-          "type": "root",
-          "children": [
-            {
-              "type": "heading",
-              "children": [
-                {
-                  "type": "text",
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Say hello",
-                  "version": 1
-                }
-              ],
-              "direction": "ltr",
-              "format": "",
-              "indent": 0,
-              "tag": "h1",
-              "version": 1
-            }
-          ],
-          "direction": "ltr",
-          "format": "",
-          "indent": 0,
-          "version": 1
-        }
-      },
-      "links": []
-    },
-    "layout": [
-      {
-        "blockType": "content",
-        "columns": [
-          {
-            "size": "twoThirds",
-            "richText": {
-              "root": {
-                "type": "root",
-                "children": [
-                  {
-                    "type": "paragraph",
-                    "children": [
-                      {
-                        "type": "text",
-                        "detail": 0,
-                        "format": 0,
-                        "mode": "normal",
-                        "style": "",
-                        "text": "For booking, house shows, or press, use the form or write to travisehrenstrom@gmail.com. We read every note.",
-                        "version": 1
-                      }
-                    ],
-                    "direction": "ltr",
-                    "format": "",
-                    "indent": 0,
-                    "textFormat": 0,
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "format": "",
-                "indent": 0,
-                "version": 1
-              }
-            },
-            "link": {
-              "type": "reference",
-              "appearance": "default"
-            },
-            "id": "6a29c0ed1038df37a1fa44e9"
-          }
-        ],
-        "id": "6a29c0ed1038df37a1fa44ea"
+        "id": "6b10cdab40a33e09fbe68e36"
       },
       {
         "blockType": "formBlock",
         "form": "6a28e43f17067db2a6d3179e",
         "enableIntro": false,
-        "id": "6a29c0ed1038df37a1fa44eb"
+        "id": "6b10cdab40a33e09fbe68e37"
       }
     ],
     "meta": {
-      "title": "Say hello — Travis Ehrenstrom & TEB",
-      "description": "Say hello to Travis Ehrenstrom & TEB — booking, house shows, press, or just to talk songs. We read every note."
+      "title": "Contact",
+      "description": "Get in touch with Travis Ehrenstrom about booking, press, or anything else."
     },
     "generateSlug": false,
     "slug": "contact",
@@ -1297,34 +1462,15 @@
   },
   {
     "createdAt": "2026-06-10T04:12:47.528Z",
-    "updatedAt": "2026-06-10T19:54:18.177Z",
+    "updatedAt": "2026-12-03T01:04:41.750Z",
     "title": "Home",
     "hero": {
-      "type": "highImpact",
-      "kicker": "Central Oregon · Pacific Northwest Americana",
+      "type": "lowImpact",
+      "kicker": null,
       "richText": {
         "root": {
           "type": "root",
           "children": [
-            {
-              "type": "heading",
-              "children": [
-                {
-                  "type": "text",
-                  "detail": 0,
-                  "format": 0,
-                  "mode": "normal",
-                  "style": "",
-                  "text": "Songs about people and place, played with friends.",
-                  "version": 1
-                }
-              ],
-              "direction": "ltr",
-              "format": "",
-              "indent": 0,
-              "tag": "h1",
-              "version": 1
-            },
             {
               "type": "paragraph",
               "children": [
@@ -1334,7 +1480,7 @@
                   "format": 0,
                   "mode": "normal",
                   "style": "",
-                  "text": "Travis Ehrenstrom writes them. Some nights it's just him and a guitar. Some nights it's TEB, the five-piece. Either way, you're invited.",
+                  "text": "I'm a songwriter in Bend, Oregon. I play on my own and with my band, TEB.",
                   "version": 1
                 }
               ],
@@ -1351,116 +1497,38 @@
           "version": 1
         }
       },
-      "links": [
-        {
-          "link": {
-            "type": "custom",
-            "url": "/mailing-list",
-            "label": "Join the list",
-            "appearance": "default"
-          },
-          "id": "6a29c0ea1038df37a1fa44c3"
-        },
-        {
-          "link": {
-            "type": "custom",
-            "url": "/shows",
-            "label": "Upcoming shows",
-            "appearance": "outline"
-          },
-          "id": "6a29c0ea1038df37a1fa44c4"
-        }
-      ],
-      "note": "The list hears about every show first. No spam, just songs and shows.",
+      "links": [],
+      "note": null,
       "media": "6a28ea6942027cffbe84fc5b"
     },
     "layout": [
       {
         "blockType": "showsPreview",
-        "heading": "Upcoming shows",
-        "introContent": {
-          "root": {
-            "type": "root",
-            "children": [
-              {
-                "type": "paragraph",
-                "children": [
-                  {
-                    "type": "text",
-                    "detail": 0,
-                    "format": 0,
-                    "mode": "normal",
-                    "style": "",
-                    "text": "Catch Travis and TEB live. Details and tickets updated as new dates land.",
-                    "version": 1
-                  }
-                ],
-                "direction": "ltr",
-                "format": "",
-                "indent": 0,
-                "textFormat": 0,
-                "version": 1
-              }
-            ],
-            "direction": "ltr",
-            "format": "",
-            "indent": 0,
-            "version": 1
-          }
-        },
+        "heading": "Shows",
+        "introContent": null,
         "project": "all",
         "limit": 4,
         "includePast": false,
         "ctaLink": {
           "type": "custom",
           "url": "/shows",
-          "label": "View all shows",
+          "label": "All shows",
           "appearance": "default"
         },
-        "id": "6a29c0ea1038df37a1fa44c5"
-      },
-      {
-        "blockType": "choiceCards",
-        "kicker": "One songwriter, two ways to hear it",
-        "heading": "Pick your room",
-        "cards": [
-          {
-            "title": "Travis — solo",
-            "tag": "Solo",
-            "body": "Folk songs up close. Listening rooms, theatres, living rooms — quiet enough to hear the words.",
-            "link": {
-              "type": "custom",
-              "url": "/booking/solo",
-              "label": "Solo press kit & booking"
-            },
-            "id": "6a29c0ea1038df37a1fa44c6"
-          },
-          {
-            "title": "TEB — the band",
-            "tag": "TEB",
-            "body": "The five-piece. A decade of friends chasing the jam wherever it goes — built for festivals and dance floors.",
-            "link": {
-              "type": "custom",
-              "url": "/booking/teb",
-              "label": "TEB press kit & booking"
-            },
-            "id": "6a29c0ea1038df37a1fa44c7"
-          }
-        ],
-        "id": "6a29c0ea1038df37a1fa44c8"
+        "id": "6b10c029cf8fae091aea8494"
       },
       {
         "blockType": "captureForm",
-        "heading": "Stay in the loop",
-        "intro": "Every show and every song lands here first. If you want to know when we're playing near you, this is the spot. I'd love to have you.",
+        "heading": "Mailing list",
+        "intro": "I send an email when there's a new show or new music.",
         "placement": "home",
-        "background": "sunset",
-        "id": "6a29c0ea1038df37a1fa44c9"
+        "background": "plain",
+        "id": "6b10c029cf8fae091aea8495"
       }
     ],
     "meta": {
-      "title": "Travis Ehrenstrom & TEB — Pacific Northwest Americana",
-      "description": "Travis Ehrenstrom & TEB — Pacific Northwest Americana from Central Oregon. Solo folk and five-piece jam-rock. Shows, music, and the mailing list."
+      "title": "Travis Ehrenstrom",
+      "description": "Travis Ehrenstrom is a songwriter in Bend, Oregon, who plays on his own and with his band, TEB. Shows, records, and booking."
     },
     "generateSlug": false,
     "slug": "home",
