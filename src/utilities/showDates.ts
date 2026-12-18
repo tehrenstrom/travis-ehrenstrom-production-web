@@ -14,3 +14,7 @@ export const pacificToday = (now: Date = new Date()): string =>
 
 export const isUpcoming = (event: { datetime: string }, todayPacific: string): boolean =>
   event.datetime.slice(0, 10) >= todayPacific
+
+/** True when the show's year is not the current year in Pacific time. */
+export const isInAnotherYear = (event: { datetime: string }, todayPacific: string): boolean =>
+  event.datetime.slice(0, 4) !== todayPacific.slice(0, 4)
