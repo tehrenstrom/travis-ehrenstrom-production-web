@@ -4,6 +4,10 @@
  * content-backup.yml). Media binaries live in Cloudflare R2 — this captures the docs
  * (including their R2 filenames), not the bytes.
  *
+ * This repo is public, so nothing that holds visitors' personal details is exported:
+ * form-submissions (names, emails, messages) and users stay out. Submissions stay in
+ * the database, under Form Submissions in the admin.
+ *
  * Run: node --env-file=.env <tsx> scripts/export-content.ts   (or: pnpm export:content)
  */
 import 'dotenv/config'
@@ -14,7 +18,7 @@ import path from 'node:path'
 
 const OUT = 'content-backup'
 const COLLECTIONS = [
-  'pages', 'posts', 'shows', 'releases', 'products', 'media', 'categories', 'forms', 'form-submissions',
+  'pages', 'posts', 'shows', 'releases', 'products', 'media', 'categories', 'forms',
 ] as const
 const GLOBALS = ['header', 'footer'] as const
 
