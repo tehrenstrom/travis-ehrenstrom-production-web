@@ -345,22 +345,26 @@
           {
             "label": "Format",
             "value": "Five-piece: vocals and guitar, lead guitar, bass, keys, drums",
-            "id": "6b10c027cf8fae091aea847e"
+            "id": "6b10c027cf8fae091aea847e",
+            "links": []
           },
           {
             "label": "Genre",
             "value": "Americana, jam-rock, funk",
-            "id": "6b10c027cf8fae091aea847f"
+            "id": "6b10c027cf8fae091aea847f",
+            "links": []
           },
           {
             "label": "Based in",
             "value": "Bend, Oregon",
-            "id": "6b10c027cf8fae091aea8480"
+            "id": "6b10c027cf8fae091aea8480",
+            "links": []
           },
           {
             "label": "Rooms",
             "value": "Festivals, breweries, clubs, theatres, after-parties",
-            "id": "6b10c027cf8fae091aea8481"
+            "id": "6b10c027cf8fae091aea8481",
+            "links": []
           }
         ],
         "downloads": [],
@@ -379,7 +383,7 @@
   },
   {
     "createdAt": "2026-06-10T19:54:19.925Z",
-    "updatedAt": "2026-12-03T01:04:39.452Z",
+    "updatedAt": "2026-12-18T00:29:57.858Z",
     "title": "Solo press kit",
     "hero": {
       "type": "lowImpact",
@@ -475,7 +479,7 @@
                         "format": 0,
                         "mode": "normal",
                         "style": "",
-                        "text": "Solo, it is his tenor voice and a guitar, in rooms quiet enough to hear the words. He has played house concerts, Sisters Folk Festival, 4 Peaks, and Cascade Equinox, and shared stages with The Head and the Heart, Jackson Browne, David Ramirez, The Mother Hips, Goose, Leftover Salmon, and The Brothers Comatose. His songwriting earned an Honorable Mention in the Telluride Troubadour competition.",
+                        "text": "Solo, it is his tenor voice and a guitar, in rooms quiet enough to hear the words. He has played house concerts, Sisters Folk Festival, 4 Peaks, and Cascade Equinox. In 2022 he opened for David Ramirez at The Belfry in Sisters. His song \"Arrival\" earned an honorable mention in the 2026 Telluride Troubadour contest.",
                         "version": 1
                       }
                     ],
@@ -497,10 +501,10 @@
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6b10c027cf8fae091aea8483"
+            "id": "6b247e854c4a9108c790dd2b"
           }
         ],
-        "id": "6b10c027cf8fae091aea8484"
+        "id": "6b247e854c4a9108c790dd2c"
       },
       {
         "blockType": "fastFacts",
@@ -509,27 +513,64 @@
           {
             "label": "Format",
             "value": "Solo acoustic, guitar and voice. Duo on request.",
-            "id": "6b10c027cf8fae091aea8485"
+            "id": "6b247e854c4a9108c790dd2d",
+            "links": []
           },
           {
             "label": "Genre",
             "value": "Folk, Americana",
-            "id": "6b10c027cf8fae091aea8486"
+            "id": "6b247e854c4a9108c790dd2e",
+            "links": []
           },
           {
             "label": "Based in",
             "value": "Bend, Oregon",
-            "id": "6b10c027cf8fae091aea8487"
+            "id": "6b247e854c4a9108c790dd2f",
+            "links": []
           },
           {
             "label": "Rooms",
             "value": "Listening rooms, theatres, house concerts, festival side stages",
-            "id": "6b10c027cf8fae091aea8488"
+            "id": "6b247e854c4a9108c790dd30",
+            "links": []
+          },
+          {
+            "label": "Listen",
+            "links": [
+              {
+                "label": "Spotify",
+                "url": "https://open.spotify.com/artist/4cNI32lE8kJmcc1c0ofuhx",
+                "id": "6b247e854c4a9108c790dd31"
+              },
+              {
+                "label": "Bandcamp",
+                "url": "https://travisehrenstrom.bandcamp.com",
+                "id": "6b247e854c4a9108c790dd32"
+              }
+            ],
+            "id": "6b247e854c4a9108c790dd33"
+          },
+          {
+            "label": "Video",
+            "links": [
+              {
+                "label": "Nothing To It (Live)",
+                "url": "https://www.youtube.com/watch?v=rGZGFFtIvUA",
+                "id": "6b247e854c4a9108c790dd34"
+              }
+            ],
+            "id": "6b247e854c4a9108c790dd35"
+          },
+          {
+            "label": "Stage",
+            "value": "One DI for acoustic guitar, one XLR for a vocal mic.",
+            "id": "6b247e854c4a9108c790dd36",
+            "links": []
           }
         ],
         "downloads": [],
         "contactEmail": "travisehrenstrom@gmail.com",
-        "id": "6b10c027cf8fae091aea8489"
+        "id": "6b247e854c4a9108c790dd37"
       }
     ],
     "meta": {
