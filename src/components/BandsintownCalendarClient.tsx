@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 
+import { isUpcoming, pacificToday } from '@/utilities/showDates'
 import { cn } from '@/utilities/ui'
 
 export type ArtistFilter = 'all' | 'teb' | 'travis'
@@ -28,6 +29,8 @@ type Props = {
   includePast?: boolean
   limit?: number
   pastPageSize?: number
+  /** Today's date in Pacific time ("YYYY-MM-DD") when the page was rendered. */
+  today: string
 }
 
 // Bandsintown datetimes are venue-local wall-clock times with no offset, so format
@@ -59,26 +62,33 @@ export const BandsintownCalendarClient: React.FC<Props> = ({
   includePast = false,
   limit,
   pastPageSize = 10,
+  today: renderedToday,
 }) => {
   const [pastShown, setPastShown] = useState(pastPageSize)
 
+  // The page is static and re-rendered on a timer, so the date it was rendered
+  // with can be behind. Check again in the browser.
+  const [today, setToday] = useState(renderedToday)
+  useEffect(() => {
+    setToday(pacificToday())
+  }, [])
+
   const { upcoming, past } = useMemo(() => {
-    const now = Date.now()
     const filtered = events.filter(
       (event) => defaultArtist === 'all' || event.artistKey === defaultArtist,
     )
     const upcoming = filtered
-      .filter((event) => event.timestamp >= now)
+      .filter((event) => isUpcoming(event, today))
       .sort((a, b) => a.timestamp - b.timestamp)
     const past = filtered
-      .filter((event) => event.timestamp < now)
+      .filter((event) => !isUpcoming(event, today))
       .sort((a, b) => b.timestamp - a.timestamp)
 
     return {
       upcoming: typeof limit === 'number' && limit > 0 ? upcoming.slice(0, limit) : upcoming,
       past,
     }
-  }, [events, defaultArtist, limit])
+  }, [events, defaultArtist, limit, today])
 
   return (
     <div className={cn(className)}>

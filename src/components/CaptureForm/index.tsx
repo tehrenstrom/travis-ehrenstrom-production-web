@@ -67,6 +67,9 @@ export const CaptureForm: React.FC<CaptureFormProps> = ({
             email: email.trim(),
             location: location.trim(),
             phone: phone.trim(),
+            // Campaign tag from the address (e.g. /mailing-list?src=pdx-apr), for the
+            // sheet's Source column. The route validates it.
+            src: new URLSearchParams(window.location.search).get('src') ?? undefined,
           }),
         })
 

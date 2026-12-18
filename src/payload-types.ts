@@ -1032,7 +1032,17 @@ export interface FastFactsBlock {
   facts?:
     | {
         label: string;
-        value: string;
+        value?: string | null;
+        /**
+         * Optional. Shown in the row as linked text (e.g. Spotify, Bandcamp).
+         */
+        links?:
+          | {
+              label: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -2144,6 +2154,13 @@ export interface FastFactsBlockSelect<T extends boolean = true> {
     | {
         label?: T;
         value?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
         id?: T;
       };
   downloads?:

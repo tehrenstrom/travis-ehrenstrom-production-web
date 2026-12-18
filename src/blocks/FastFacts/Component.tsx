@@ -34,7 +34,24 @@ export const FastFactsBlock: React.FC<FastFactsBlockProps> = ({
               key={i}
             >
               <dt className="text-muted-foreground">{fact.label}</dt>
-              <dd>{fact.value}</dd>
+              {fact.links?.length ? (
+                <dd className="flex flex-wrap gap-x-4 gap-y-1">
+                  {fact.value && <span>{fact.value}</span>}
+                  {fact.links.map((link, j) => (
+                    <a
+                      className="underline"
+                      href={link.url}
+                      key={j}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </dd>
+              ) : (
+                <dd>{fact.value}</dd>
+              )}
             </div>
           ))}
         </dl>

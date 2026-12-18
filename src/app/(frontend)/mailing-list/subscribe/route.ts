@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 
+import { mailingListSource } from '@/utilities/mailingListSource'
+
 /**
  * Direct "Join the Mailing List" signup endpoint.
  *
@@ -21,6 +23,7 @@ type SignupBody = {
   email?: unknown
   location?: unknown
   phone?: unknown
+  src?: unknown
 }
 
 const asString = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
@@ -63,7 +66,7 @@ export async function POST(request: Request): Promise<Response> {
         email,
         location,
         phone,
-        source: 'website',
+        source: mailingListSource(body.src),
         submittedAt: new Date().toISOString(),
       }),
     })
