@@ -9,6 +9,7 @@ const socialLinks = [
   { label: 'Spotify', href: 'https://open.spotify.com/artist/4cNI32lE8kJmcc1c0ofuhx' },
   { label: 'Apple Music', href: 'https://music.apple.com/us/artist/travis-ehrenstrom/274869822' },
   { label: 'Bandcamp', href: 'https://travisehrenstrom.bandcamp.com' },
+  { label: 'Bandsintown', href: 'https://www.bandsintown.com/a/2359898' },
   { label: 'Facebook', href: 'https://www.facebook.com/TravisEhrenstrom/' },
 ]
 
