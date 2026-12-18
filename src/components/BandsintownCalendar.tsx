@@ -1,5 +1,6 @@
 import { BandsintownCalendarClient } from '@/components/BandsintownCalendarClient'
 import type { ArtistFilter, BandsintownCalendarEvent } from '@/components/BandsintownCalendarClient'
+import { pacificToday } from '@/utilities/showDates'
 
 type Props = {
   className?: string
@@ -208,6 +209,7 @@ export const BandsintownCalendar = async ({
       events={uniqueEvents}
       includePast={includePast}
       limit={limit}
+      today={pacificToday()}
     />
   )
 }
