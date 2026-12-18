@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 
-import { isUpcoming, pacificToday } from '@/utilities/showDates'
+import { isInAnotherYear, isUpcoming, pacificToday } from '@/utilities/showDates'
 import { cn } from '@/utilities/ui'
 
 export type ArtistFilter = 'all' | 'teb' | 'travis'
@@ -39,6 +39,14 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
   weekday: 'short',
   month: 'short',
   day: 'numeric',
+  timeZone: 'UTC',
+})
+// Upcoming shows in another year carry the year: "Fri, Jan 8, 2027".
+const dateWithYearFormatter = new Intl.DateTimeFormat('en-US', {
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
   timeZone: 'UTC',
 })
 const pastDateFormatter = new Intl.DateTimeFormat('en-US', {
@@ -97,7 +105,7 @@ export const BandsintownCalendarClient: React.FC<Props> = ({
       ) : (
         <ul className="border-t border-border">
           {upcoming.map((event) => (
-            <EventRow event={event} key={event.id} />
+            <EventRow event={event} key={event.id} showYear={isInAnotherYear(event, today)} />
           ))}
         </ul>
       )}
@@ -125,10 +133,11 @@ export const BandsintownCalendarClient: React.FC<Props> = ({
   )
 }
 
-const EventRow: React.FC<{ event: BandsintownCalendarEvent; isPast?: boolean }> = ({
-  event,
-  isPast = false,
-}) => {
+const EventRow: React.FC<{
+  event: BandsintownCalendarEvent
+  isPast?: boolean
+  showYear?: boolean
+}> = ({ event, isPast = false, showYear = false }) => {
   const title = event.title?.trim() || event.venueName
   const local = venueLocalTimestamp(event.datetime)
   const date = Number.isNaN(local) ? new Date(event.timestamp) : new Date(local)
@@ -148,12 +157,15 @@ const EventRow: React.FC<{ event: BandsintownCalendarEvent; isPast?: boolean }> 
   return (
     <li
       className={cn(
-        'grid grid-cols-[1fr_auto] gap-x-6 border-b border-border py-4 sm:grid-cols-[8rem_1fr_auto]',
+        // 9.5rem holds the longest date with a year ("Mon, May 10, 2027") on one line.
+        'grid grid-cols-[1fr_auto] gap-x-6 border-b border-border py-4 sm:grid-cols-[9.5rem_1fr_auto]',
         isPast && 'text-muted-foreground',
       )}
     >
       <p className="col-span-2 tabular-nums text-muted-foreground sm:col-span-1">
-        {isPast ? pastDateFormatter.format(date) : dateFormatter.format(date)}
+        {isPast
+          ? pastDateFormatter.format(date)
+          : (showYear ? dateWithYearFormatter : dateFormatter).format(date)}
       </p>
       <div className="min-w-0">
         <p>{title}</p>
