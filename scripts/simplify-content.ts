@@ -239,7 +239,7 @@ const REWRITES: Record<string, Rewrite> = {
           'Travis Ehrenstrom is a singer-songwriter from Sisters, Oregon, who has written songs about connection and nature for two decades. He learned at folk festivals and from players like Kelly Joe Phelps, Meg Hutchinson, and Willy Porter, and grew up on John Prine, Jackson Browne, Joni Mitchell, and Bob Dylan.',
         ),
         p(
-          'Solo, it is his tenor voice and a guitar, in rooms quiet enough to hear the words. He has played house concerts, Sisters Folk Festival, 4 Peaks, and Cascade Equinox, and shared stages with The Head and the Heart, Jackson Browne, David Ramirez, The Mother Hips, Goose, Leftover Salmon, and The Brothers Comatose. His songwriting earned an Honorable Mention in the Telluride Troubadour competition.',
+          'Solo, it is his tenor voice and a guitar, in rooms quiet enough to hear the words. He has played house concerts, Sisters Folk Festival, 4 Peaks, and Cascade Equinox. In 2022 he opened for David Ramirez at The Belfry in Sisters. His song "Arrival" earned an honorable mention in the 2026 Telluride Troubadour contest.',
         ),
       ),
       {
@@ -250,6 +250,20 @@ const REWRITES: Record<string, Rewrite> = {
           { label: 'Genre', value: 'Folk, Americana' },
           { label: 'Based in', value: 'Bend, Oregon' },
           { label: 'Rooms', value: 'Listening rooms, theatres, house concerts, festival side stages' },
+          {
+            label: 'Listen',
+            links: [
+              { label: 'Spotify', url: 'https://open.spotify.com/artist/4cNI32lE8kJmcc1c0ofuhx' },
+              { label: 'Bandcamp', url: 'https://travisehrenstrom.bandcamp.com' },
+            ],
+          },
+          {
+            label: 'Video',
+            links: [
+              { label: 'Nothing To It (Live)', url: 'https://www.youtube.com/watch?v=rGZGFFtIvUA' },
+            ],
+          },
+          { label: 'Stage', value: 'One DI for acoustic guitar, one XLR for a vocal mic.' },
         ],
         downloads: existingFacts(current)?.downloads ?? [],
         contactEmail: EMAIL,

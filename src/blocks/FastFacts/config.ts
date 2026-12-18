@@ -31,7 +31,25 @@ export const FastFacts: Block = {
         {
           name: 'value',
           type: 'text',
-          required: true,
+        },
+        {
+          name: 'links',
+          type: 'array',
+          admin: {
+            description: 'Optional. Shown in the row as linked text (e.g. Spotify, Bandcamp).',
+          },
+          fields: [
+            {
+              name: 'label',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'url',
+              type: 'text',
+              required: true,
+            },
+          ],
         },
       ],
     },
