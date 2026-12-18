@@ -1127,7 +1127,7 @@
   },
   {
     "createdAt": "2026-06-10T04:12:47.899Z",
-    "updatedAt": "2026-12-03T02:02:19.252Z",
+    "updatedAt": "2026-12-18T02:59:48.141Z",
     "title": "Contact",
     "hero": {
       "type": "lowImpact",
@@ -1309,6 +1309,57 @@
                     "indent": 0,
                     "textFormat": 0,
                     "version": 1
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "If you'd like to host a house concert, ",
+                        "version": 1
+                      },
+                      {
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "start here",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "/house-concerts"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": ".",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
                   }
                 ],
                 "direction": "ltr",
@@ -1322,16 +1373,16 @@
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6b10cdab40a33e09fbe68e35"
+            "id": "6b24a1a47a38d90997983caa"
           }
         ],
-        "id": "6b10cdab40a33e09fbe68e36"
+        "id": "6b24a1a47a38d90997983cab"
       },
       {
         "blockType": "formBlock",
         "form": "6a28e43f17067db2a6d3179e",
         "enableIntro": false,
-        "id": "6b10cdab40a33e09fbe68e37"
+        "id": "6b24a1a47a38d90997983cac"
       }
     ],
     "meta": {
