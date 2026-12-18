@@ -72,6 +72,7 @@ Actions secrets `DATABASE_URL` and `PAYLOAD_SECRET` (the backup, and any one-off
    ```
 
    GitHub records the deployment when Vercel finishes, so no row yet means still building.
+   Look at the `Production` row; `Preview` rows fail for a known reason (see below).
 4. Smoke test production (see below).
 
 ## Changing page copy
@@ -254,6 +255,29 @@ After every production deploy, in a real browser:
 - The thing that changed is visible on the page it touches.
 - For the mailing-list form: fill it in, **intercept** the POST to `/mailing-list/subscribe`,
   check the body, and abort the request. Do not let it through.
+
+## Vercel preview deployments fail, on purpose for now
+
+Every push to a branch gets a Vercel **Preview** deployment, and every one has failed since
+June 10, 2026. The red "Vercel" check on a pull request is expected and says nothing about
+the change. Do not try to fix it in code.
+
+The cause, confirmed from Vercel's build log in December 2026: the project's Preview
+`DATABASE_URL` still points at the MongoDB cluster that was lost in June 2026. Production's
+was replaced on June 10; Preview's was not. The build compiles, then fails about a minute and
+a half in with `cannot connect to MongoDB ... querySrv ENOTFOUND` and
+`Failed to collect page data for /[slug]`, because the static pages read the database at
+build time. A local build with an unreachable `DATABASE_URL` fails the same way.
+
+Travis was asked and chose to leave it like this rather than point previews at the production
+database (a preview would run unmerged code with a live connection to production data). If
+that changes, the fix is one setting in Vercel, Project → Settings → Environment Variables:
+give `DATABASE_URL` for Preview a working database. Until then:
+
+- Judge a change by the local build and checks above, not by the preview.
+- **Production** deployments are the ones that matter. Check them as shown in "Changing code".
+- The Preview environment also has no mailing-list webhook settings, so sign-ups would not
+  work there even with a database.
 
 ## Known gaps
 
