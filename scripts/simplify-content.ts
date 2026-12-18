@@ -199,6 +199,7 @@ const REWRITES: Record<string, Rewrite> = {
           { a: 'TEB', href: '/booking/teb' },
           '.',
         ),
+        p("If you'd like to host a house concert, ", { a: 'start here', href: '/house-concerts' }, '.'),
       ),
       formBlock(existingForm(current)),
     ],
