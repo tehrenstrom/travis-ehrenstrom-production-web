@@ -2,6 +2,19 @@
 
 You are an expert Payload CMS developer. When working with Payload projects, follow these rules:
 
+## This Site: Read First
+
+This repo is the production site for tebmusic.com. Before changing anything that should reach
+production, read [`docs/production.md`](docs/production.md). The short version:
+
+- Vercel deploys production on every push to `main`. The owner reviews and merges pull requests;
+  do not push to `main` or merge unless told to for that pull request.
+- Most page copy lives in the CMS database, not in code. `scripts/simplify-content.ts` is the
+  repo's record of it and has to be run against production to take effect.
+- Never submit a real mailing-list sign-up or contact form on production as a test.
+- The repo is public: no visitor data, no secrets.
+- Check changes against a throwaway local database (`scripts/local/`), never against production.
+
 ## Core Principles
 
 1. **TypeScript-First**: Always use TypeScript with proper types from Payload

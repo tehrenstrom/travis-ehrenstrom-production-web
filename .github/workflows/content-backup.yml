@@ -2,7 +2,8 @@ name: Content backup
 
 # Durable, versioned backup of the CMS content so a database loss is recoverable from git.
 # Requires two repo secrets: DATABASE_URL and PAYLOAD_SECRET (Settings → Secrets → Actions).
-# Dumps every collection + global to content-backup/*.json and commits changes.
+# Dumps the content collections + globals to content-backup/*.json and commits changes.
+# Form submissions and users are left out: this repo is public (see scripts/export-content.ts).
 
 on:
   schedule:

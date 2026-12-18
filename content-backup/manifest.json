@@ -8,8 +8,7 @@
     "products": 0,
     "media": 40,
     "categories": 0,
-    "forms": 4,
-    "form-submissions": 1
+    "forms": 4
   },
   "globals": [
     "header",
