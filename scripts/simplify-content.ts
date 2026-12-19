@@ -242,11 +242,6 @@ const REWRITES: Record<string, Rewrite> = {
         p(
           'Solo, it is his tenor voice and a guitar, in rooms quiet enough to hear the words. He has played house concerts, Sisters Folk Festival, 4 Peaks, and Cascade Equinox. In 2022 he opened for David Ramirez at The Belfry in Sisters. His song "Arrival" earned an honorable mention in the 2026 Telluride Troubadour contest.',
         ),
-        p(
-          'Private events. I play a few private events a year: house concerts, wedding ceremonies and receptions, company gatherings. Send the date, the place and what you have in mind through the ',
-          { a: 'contact page', href: '/contact' },
-          " and I'll write back.",
-        ),
       ),
       {
         blockType: 'fastFacts',
