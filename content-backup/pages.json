@@ -383,7 +383,7 @@
   },
   {
     "createdAt": "2026-06-10T19:54:19.925Z",
-    "updatedAt": "2026-12-18T00:29:57.858Z",
+    "updatedAt": "2026-12-19T02:18:15.210Z",
     "title": "Solo press kit",
     "hero": {
       "type": "lowImpact",
@@ -488,6 +488,57 @@
                     "indent": 0,
                     "textFormat": 0,
                     "version": 1
+                  },
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": "Private events. I play a few private events a year: house concerts, wedding ceremonies and receptions, company gatherings. Send the date, the place and what you have in mind through the ",
+                        "version": 1
+                      },
+                      {
+                        "type": "link",
+                        "children": [
+                          {
+                            "type": "text",
+                            "detail": 0,
+                            "format": 0,
+                            "mode": "normal",
+                            "style": "",
+                            "text": "contact page",
+                            "version": 1
+                          }
+                        ],
+                        "direction": "ltr",
+                        "fields": {
+                          "linkType": "custom",
+                          "newTab": false,
+                          "url": "/contact"
+                        },
+                        "format": "",
+                        "indent": 0,
+                        "version": 3
+                      },
+                      {
+                        "type": "text",
+                        "detail": 0,
+                        "format": 0,
+                        "mode": "normal",
+                        "style": "",
+                        "text": " and I'll write back.",
+                        "version": 1
+                      }
+                    ],
+                    "direction": "ltr",
+                    "format": "",
+                    "indent": 0,
+                    "textFormat": 0,
+                    "version": 1
                   }
                 ],
                 "direction": "ltr",
@@ -501,10 +552,10 @@
               "type": "reference",
               "appearance": "default"
             },
-            "id": "6b247e854c4a9108c790dd2b"
+            "id": "6b25e967d6fed009826e38f3"
           }
         ],
-        "id": "6b247e854c4a9108c790dd2c"
+        "id": "6b25e967d6fed009826e38f4"
       },
       {
         "blockType": "fastFacts",
@@ -513,25 +564,25 @@
           {
             "label": "Format",
             "value": "Solo acoustic, guitar and voice. Duo on request.",
-            "id": "6b247e854c4a9108c790dd2d",
+            "id": "6b25e967d6fed009826e38f5",
             "links": []
           },
           {
             "label": "Genre",
             "value": "Folk, Americana",
-            "id": "6b247e854c4a9108c790dd2e",
+            "id": "6b25e967d6fed009826e38f6",
             "links": []
           },
           {
             "label": "Based in",
             "value": "Bend, Oregon",
-            "id": "6b247e854c4a9108c790dd2f",
+            "id": "6b25e967d6fed009826e38f7",
             "links": []
           },
           {
             "label": "Rooms",
             "value": "Listening rooms, theatres, house concerts, festival side stages",
-            "id": "6b247e854c4a9108c790dd30",
+            "id": "6b25e967d6fed009826e38f8",
             "links": []
           },
           {
@@ -540,15 +591,15 @@
               {
                 "label": "Spotify",
                 "url": "https://open.spotify.com/artist/4cNI32lE8kJmcc1c0ofuhx",
-                "id": "6b247e854c4a9108c790dd31"
+                "id": "6b25e967d6fed009826e38f9"
               },
               {
                 "label": "Bandcamp",
                 "url": "https://travisehrenstrom.bandcamp.com",
-                "id": "6b247e854c4a9108c790dd32"
+                "id": "6b25e967d6fed009826e38fa"
               }
             ],
-            "id": "6b247e854c4a9108c790dd33"
+            "id": "6b25e967d6fed009826e38fb"
           },
           {
             "label": "Video",
@@ -556,21 +607,21 @@
               {
                 "label": "Nothing To It (Live)",
                 "url": "https://www.youtube.com/watch?v=rGZGFFtIvUA",
-                "id": "6b247e854c4a9108c790dd34"
+                "id": "6b25e967d6fed009826e38fc"
               }
             ],
-            "id": "6b247e854c4a9108c790dd35"
+            "id": "6b25e967d6fed009826e38fd"
           },
           {
             "label": "Stage",
             "value": "One DI for acoustic guitar, one XLR for a vocal mic.",
-            "id": "6b247e854c4a9108c790dd36",
+            "id": "6b25e967d6fed009826e38fe",
             "links": []
           }
         ],
         "downloads": [],
         "contactEmail": "travisehrenstrom@gmail.com",
-        "id": "6b247e854c4a9108c790dd37"
+        "id": "6b25e967d6fed009826e38ff"
       }
     ],
     "meta": {
