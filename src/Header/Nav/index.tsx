@@ -43,10 +43,13 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, pathname }) => {
           key={i}
         />
       ))}
+      {/* A plain link, not next/link: /store redirects off-site, and Next's prefetch and
+          client-side navigation fetch it cross-origin, which the browser blocks (a CORS
+          error in the console on every page). */}
       {showStore && (
-        <Link className={linkClass(isActive(pathname, STORE.url))} href={STORE.url}>
+        <a className={linkClass(isActive(pathname, STORE.url))} href={STORE.url}>
           {STORE.label}
-        </Link>
+        </a>
       )}
       {!hasMailingList && (
         <Link
