@@ -24,7 +24,6 @@ test.describe('Frontend', () => {
     { path: '/contact', h1: 'Contact' },
     { path: '/shows', h1: 'Shows' },
     { path: '/music', h1: 'Music' },
-    { path: '/store', h1: 'Store' },
   ]
 
   for (const { path, h1 } of pages) {
@@ -40,6 +39,14 @@ test.describe('Frontend', () => {
     await expect(page.locator('h1').first()).toHaveText('Mailing list')
   })
 
+  test('/store redirects to the online store', async ({ request }) => {
+    const response = await request.get(`${BASE}/store`, { maxRedirects: 0 })
+    expect(response.status()).toBe(307)
+    expect(response.headers()['location']).toMatch(
+      /^https:\/\/tehrenstrom-shop\.fourthwall\.com\/?$/,
+    )
+  })
+
   test('flat press-kit slugs redirect to nested paths', async ({ page }) => {
     await page.goto(`${BASE}/booking-solo`)
     await expect(page).toHaveURL(`${BASE}/booking/solo`)
@@ -52,14 +59,19 @@ test.describe('Frontend', () => {
     await expect(page.getByRole('button', { name: 'Join' })).toBeVisible()
   })
 
-  test('header nav is the four plain links', async ({ page }) => {
+  test('header nav is the four plain links, Store and Mailing list', async ({ page }) => {
     await page.goto(BASE)
     await expect(page.locator('header nav a')).toHaveText([
       'Shows',
       'Music',
       'About',
       'Contact',
+      'Store',
       'Mailing list',
     ])
+    await expect(page.locator('header nav a', { hasText: 'Store' })).toHaveAttribute(
+      'href',
+      '/store',
+    )
   })
 })

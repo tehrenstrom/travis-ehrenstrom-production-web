@@ -43,15 +43,13 @@ const getPagesSitemap = unstable_cache(
         loc: `${SITE_URL}/shows`,
         lastmod: dateFallback,
       },
-      {
-        loc: `${SITE_URL}/store`,
-        lastmod: dateFallback,
-      },
     ]
 
     const sitemap = results.docs
       ? results.docs
-          .filter((page) => Boolean(page?.slug))
+          // The CMS has a published `store` page, but /store redirects to the shop
+          // (redirects.js), so it stays out of the sitemap.
+          .filter((page) => Boolean(page?.slug) && page.slug !== 'store')
           .map((page) => {
             return {
               loc: `${SITE_URL}${pageSlugToPath(page?.slug)}`,

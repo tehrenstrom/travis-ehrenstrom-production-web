@@ -8,6 +8,7 @@ import { Media } from '@/components/Media'
 import configPromise from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { draftMode } from 'next/headers'
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import React, { cache } from 'react'
 import PageClient from './page.client'
@@ -15,6 +16,7 @@ import { generateMeta } from '@/utilities/generateMeta'
 import { StructuredData } from '@/components/StructuredData'
 import { cn } from '@/utilities/ui'
 import { buttonVariants } from '@/components/ui/button'
+import { STORE_URL } from '@/utilities/storeUrl'
 
 export const dynamic = 'force-static'
 export const revalidate = 600
@@ -34,6 +36,10 @@ export default async function StorePage() {
     sort: '-createdAt',
   })
 
+  // Hidden until there is something to sell: no store address and no products
+  // means no page. Drafts still preview.
+  if (!draft && !STORE_URL && products.docs.length === 0) notFound()
+
   return (
     <article className="pt-16 pb-24">
       <PageClient />
@@ -51,39 +57,43 @@ export default async function StorePage() {
       <div className="container mt-12">
         {!(page?.hero?.type && page.hero.type !== 'none') && (
           <div className="max-w-3xl">
-            <p className="mb-4 font-mono text-label uppercase text-primary">Official merch</p>
-            <h1 className="font-display font-extrabold tracking-display text-display-lg md:text-display-xl">
-              TEB Store
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Shirts, records, and gear to support the band. Made with love in Bend, Oregon.
+            <h1 className="text-3xl">Store</h1>
+            <p className="mt-4 text-muted-foreground">
+              Shirts, posters and stickers. Each one is printed when you order it and shipped
+              by Fourthwall.
             </p>
           </div>
+        )}
+        {/* Always shown when the address is set, whatever the CMS page holds. */}
+        {STORE_URL && (
+          <p className="mt-4">
+            <a
+              className="underline hover:text-muted-foreground"
+              href={STORE_URL}
+              rel="noreferrer"
+              target="_blank"
+            >
+              Go to the store
+            </a>
+          </p>
         )}
       </div>
 
       {/* Products grid */}
       <section className="container mt-10">
         {products.docs.length === 0 ? (
-          <div className="rounded-md border border-border bg-card p-10 text-center">
-            <p className="font-mono text-label uppercase text-primary">Store</p>
-            <h2 className="mt-4 font-display font-extrabold tracking-display text-display-sm">
-              Coming soon
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              CDs and merch are on the way. In the meantime, grab the music on Bandcamp.
-            </p>
-            <div className="mt-6">
-              <a
-                className={buttonVariants({ size: 'default', variant: 'default' })}
-                href="https://travisehrenstrom.bandcamp.com"
-                rel="noreferrer"
-                target="_blank"
-              >
-                Listen on Bandcamp
-              </a>
-            </div>
-          </div>
+          <p className="text-muted-foreground">
+            The music is on{' '}
+            <a
+              className="underline hover:text-foreground"
+              href="https://travisehrenstrom.bandcamp.com"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Bandcamp
+            </a>
+            .
+          </p>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {products.docs.map((product, index) => {
@@ -139,7 +149,7 @@ export default async function StorePage() {
                           rel="noreferrer"
                           target="_blank"
                         >
-                          Buy now
+                          Buy
                         </a>
                       </div>
                     )}
@@ -151,20 +161,14 @@ export default async function StorePage() {
         )}
       </section>
 
-      {/* Footer CTA */}
       <section className="container mt-14">
-        <div className="rounded-md border border-border bg-card p-8 text-center">
-          <p className="mb-3 font-mono text-label uppercase text-primary">Need a hand</p>
-          <p className="text-muted-foreground">
-            Questions about orders or custom requests?{' '}
-            <a
-              href="mailto:travisehrenstrom@gmail.com"
-              className="text-primary underline underline-offset-4 transition-colors duration-fast ease-teb-out hover:text-primary/80"
-            >
-              Get in touch
-            </a>
-          </p>
-        </div>
+        <p className="text-muted-foreground">
+          Questions about an order?{' '}
+          <a className="underline hover:text-foreground" href="mailto:travisehrenstrom@gmail.com">
+            Email me
+          </a>
+          .
+        </p>
       </section>
     </article>
   )
@@ -188,7 +192,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateMeta({
     doc: result.docs?.[0] || null,
     fallbackTitle: 'Store',
-    fallbackDescription: 'Official merch and music from Travis Ehrenstrom Band (TEB).',
+    fallbackDescription: 'Shirts, posters and stickers from Travis Ehrenstrom.',
     path: '/store',
   })
 }
