@@ -250,8 +250,9 @@ After every production deploy, in a real browser:
 
 - `/`, `/shows`, `/about`, `/music`, `/contact`, `/booking`, `/booking/solo`, `/booking/teb`,
   `/house-concerts`, `/mailing-list` load with status 200 and no console errors.
-- The shows list on `/` and `/shows` has upcoming shows with times and ticket links, and
-  "Past shows" below.
+- The shows lists on `/` and `/shows` have upcoming shows with times and ticket links. Only
+  `/shows` has "Past shows" below; the home page's Shows block (in the CMS) has past shows
+  turned off and shows the next 4.
 - The thing that changed is visible on the page it touches.
 - For the mailing-list form: fill it in, **intercept** the POST to `/mailing-list/subscribe`,
   check the body, and abort the request. Do not let it through.
