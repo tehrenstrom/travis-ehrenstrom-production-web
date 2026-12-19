@@ -43,15 +43,12 @@ const getPagesSitemap = unstable_cache(
         loc: `${SITE_URL}/shows`,
         lastmod: dateFallback,
       },
-      {
-        loc: `${SITE_URL}/store`,
-        lastmod: dateFallback,
-      },
     ]
 
     const sitemap = results.docs
       ? results.docs
-          .filter((page) => Boolean(page?.slug))
+          // /store redirects to the online store (redirects.js), so it is left out.
+          .filter((page) => Boolean(page?.slug) && page.slug !== 'store')
           .map((page) => {
             return {
               loc: `${SITE_URL}${pageSlugToPath(page?.slug)}`,

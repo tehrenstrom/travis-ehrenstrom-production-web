@@ -19,6 +19,8 @@ import { buttonVariants } from '@/components/ui/button'
 export const dynamic = 'force-static'
 export const revalidate = 600
 
+// While the online store is on (src/utilities/storeUrl.ts), /store redirects there
+// (redirects.js) and this page is never seen. It shows only when the store is off.
 export default async function StorePage() {
   const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config: configPromise })
@@ -51,13 +53,9 @@ export default async function StorePage() {
       <div className="container mt-12">
         {!(page?.hero?.type && page.hero.type !== 'none') && (
           <div className="max-w-3xl">
-            <p className="mb-4 font-mono text-label uppercase text-primary">Official merch</p>
             <h1 className="font-display font-extrabold tracking-display text-display-lg md:text-display-xl">
-              TEB Store
+              Store
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Shirts, records, and gear to support the band. Made with love in Bend, Oregon.
-            </p>
           </div>
         )}
       </div>
@@ -66,13 +64,10 @@ export default async function StorePage() {
       <section className="container mt-10">
         {products.docs.length === 0 ? (
           <div className="rounded-md border border-border bg-card p-10 text-center">
-            <p className="font-mono text-label uppercase text-primary">Store</p>
-            <h2 className="mt-4 font-display font-extrabold tracking-display text-display-sm">
-              Coming soon
+            <h2 className="font-display font-extrabold tracking-display text-display-sm">
+              Nothing for sale here right now
             </h2>
-            <p className="mt-3 text-muted-foreground">
-              CDs and merch are on the way. In the meantime, grab the music on Bandcamp.
-            </p>
+            <p className="mt-3 text-muted-foreground">The records are on Bandcamp.</p>
             <div className="mt-6">
               <a
                 className={buttonVariants({ size: 'default', variant: 'default' })}
@@ -80,7 +75,7 @@ export default async function StorePage() {
                 rel="noreferrer"
                 target="_blank"
               >
-                Listen on Bandcamp
+                Bandcamp
               </a>
             </div>
           </div>
@@ -154,15 +149,15 @@ export default async function StorePage() {
       {/* Footer CTA */}
       <section className="container mt-14">
         <div className="rounded-md border border-border bg-card p-8 text-center">
-          <p className="mb-3 font-mono text-label uppercase text-primary">Need a hand</p>
           <p className="text-muted-foreground">
-            Questions about orders or custom requests?{' '}
-            <a
-              href="mailto:travisehrenstrom@gmail.com"
+            Questions?{' '}
+            <Link
+              href="/contact"
               className="text-primary underline underline-offset-4 transition-colors duration-fast ease-teb-out hover:text-primary/80"
             >
               Get in touch
-            </a>
+            </Link>
+            .
           </p>
         </div>
       </section>
@@ -188,7 +183,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateMeta({
     doc: result.docs?.[0] || null,
     fallbackTitle: 'Store',
-    fallbackDescription: 'Official merch and music from Travis Ehrenstrom Band (TEB).',
+    fallbackDescription: 'Records and merch from Travis Ehrenstrom.',
     path: '/store',
   })
 }
