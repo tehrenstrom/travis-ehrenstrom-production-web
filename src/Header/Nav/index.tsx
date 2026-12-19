@@ -4,6 +4,7 @@ import React from 'react'
 import type { Header as HeaderType } from '@/payload-types'
 
 import { CMSLink } from '@/components/Link'
+import { STORE_URL } from '@/utilities/storeUrl'
 import { cn } from '@/utilities/ui'
 
 type HeaderNavProps = {
@@ -18,6 +19,9 @@ const isActive = (pathname: string | null | undefined, url: string | null | unde
 // whatever the CMS nav items are.
 const MAILING_LIST = { label: 'Mailing list', url: '/mailing-list' }
 
+// Shown only once the store's address is set (see utilities/storeUrl).
+const STORE = { label: 'Store', url: '/store' }
+
 const linkClass = (active: boolean) =>
   cn(
     'no-underline transition-colors hover:text-foreground',
@@ -27,6 +31,7 @@ const linkClass = (active: boolean) =>
 export const HeaderNav: React.FC<HeaderNavProps> = ({ data, pathname }) => {
   const navItems = data?.navItems || []
   const hasMailingList = navItems.some(({ link }) => link.url === MAILING_LIST.url)
+  const showStore = Boolean(STORE_URL) && !navItems.some(({ link }) => link.url === STORE.url)
 
   return (
     <nav className="flex flex-wrap gap-x-5 gap-y-1">
@@ -38,6 +43,11 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, pathname }) => {
           key={i}
         />
       ))}
+      {showStore && (
+        <Link className={linkClass(isActive(pathname, STORE.url))} href={STORE.url}>
+          {STORE.label}
+        </Link>
+      )}
       {!hasMailingList && (
         <Link
           className={linkClass(isActive(pathname, MAILING_LIST.url))}

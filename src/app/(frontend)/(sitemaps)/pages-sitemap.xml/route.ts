@@ -43,10 +43,6 @@ const getPagesSitemap = unstable_cache(
         loc: `${SITE_URL}/shows`,
         lastmod: dateFallback,
       },
-      {
-        loc: `${SITE_URL}/store`,
-        lastmod: dateFallback,
-      },
     ]
 
     const sitemap = results.docs
