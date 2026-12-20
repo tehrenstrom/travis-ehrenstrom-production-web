@@ -1,5 +1,5 @@
 /**
- * Local checks only: loads content-backup/ (forms, pages, header, footer) into an EMPTY
+ * Local checks only: loads content-backup/ (forms, pages, releases, header, footer) into an EMPTY
  * throwaway database, so the site can be built and browsed without touching production.
  * Refuses to run unless DATABASE_URL points at this machine. See docs/production.md.
  *
@@ -59,6 +59,13 @@ for (const page of read('pages')) {
   )
   await payload.create({ collection: 'pages', data: data as never, context })
   console.log('imported page', page.slug)
+}
+
+for (const release of read('releases')) {
+  const data = strip(release)
+  data.coverArt = null
+  await payload.create({ collection: 'releases', data: data as never, context })
+  console.log('imported release', release.slug)
 }
 
 for (const slug of ['header', 'footer'] as const) {

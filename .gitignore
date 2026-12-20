@@ -29,3 +29,6 @@ tmp/del-demo-user.ts
 
 # Pre-change snapshots written by scripts/simplify-content.ts
 tmp/simplify-content-snapshot-*.json
+
+# Pre-change snapshots written by scripts/add-vinyl-links.ts
+tmp/add-vinyl-links-snapshot-*.json
