@@ -1060,7 +1060,7 @@
   },
   {
     "createdAt": "2026-06-10T04:35:06.408Z",
-    "updatedAt": "2026-06-10T04:35:06.408Z",
+    "updatedAt": "2026-12-20T00:23:44.444Z",
     "title": "Hollinshead",
     "project": "teb",
     "isLive": false,
@@ -1101,32 +1101,32 @@
       {
         "title": "Fortunes Found",
         "duration": "6:33",
-        "id": "6a28e97a624228c5cf8c5a0d",
-        "featured": false
+        "featured": false,
+        "id": "6a28e97a624228c5cf8c5a0d"
       },
       {
         "title": "Sauce",
         "duration": "4:00",
-        "id": "6a28e97a624228c5cf8c5a0e",
-        "featured": false
+        "featured": false,
+        "id": "6a28e97a624228c5cf8c5a0e"
       },
       {
         "title": "Sprite",
         "duration": "5:36",
-        "id": "6a28e97a624228c5cf8c5a0f",
-        "featured": false
+        "featured": false,
+        "id": "6a28e97a624228c5cf8c5a0f"
       },
       {
         "title": "Where Was I Today?",
         "duration": "3:56",
-        "id": "6a28e97a624228c5cf8c5a10",
-        "featured": false
+        "featured": false,
+        "id": "6a28e97a624228c5cf8c5a10"
       },
       {
         "title": "Still Turning",
         "duration": "14:00",
-        "id": "6a28e97a624228c5cf8c5a11",
-        "featured": false
+        "featured": false,
+        "id": "6a28e97a624228c5cf8c5a11"
       }
     ],
     "links": [
@@ -1144,6 +1144,11 @@
         "label": "Apple Music",
         "url": "https://music.apple.com/us/album/hollinshead-feat-travis-ehrenstrom/1659489543?uo=4",
         "id": "6a28e97a624228c5cf8c5a14"
+      },
+      {
+        "label": "Vinyl",
+        "url": "https://elasticstage.com/tebmusic/releases/hollinshead-album",
+        "id": "6b27201041af9009ecce30b9"
       }
     ],
     "generateSlug": false,
@@ -1566,7 +1571,7 @@
   },
   {
     "createdAt": "2026-06-10T04:34:53.320Z",
-    "updatedAt": "2026-06-10T04:34:53.320Z",
+    "updatedAt": "2026-12-20T00:23:44.064Z",
     "title": "Lady Luck",
     "project": "teb",
     "isLive": false,
@@ -1578,38 +1583,38 @@
       {
         "title": "Babel",
         "duration": "6:55",
-        "id": "6a28e96d624228c5cf8c59db",
-        "featured": false
+        "featured": false,
+        "id": "6a28e96d624228c5cf8c59db"
       },
       {
         "title": "Lady Luck",
         "duration": "5:03",
-        "id": "6a28e96d624228c5cf8c59dc",
-        "featured": false
+        "featured": false,
+        "id": "6a28e96d624228c5cf8c59dc"
       },
       {
         "title": "La Luna",
         "duration": "5:29",
-        "id": "6a28e96d624228c5cf8c59dd",
-        "featured": false
+        "featured": false,
+        "id": "6a28e96d624228c5cf8c59dd"
       },
       {
         "title": "Funkify Your Mind",
         "duration": "6:10",
-        "id": "6a28e96d624228c5cf8c59de",
-        "featured": false
+        "featured": false,
+        "id": "6a28e96d624228c5cf8c59de"
       },
       {
         "title": "Enough To Change",
         "duration": "4:28",
-        "id": "6a28e96d624228c5cf8c59df",
-        "featured": false
+        "featured": false,
+        "id": "6a28e96d624228c5cf8c59df"
       },
       {
         "title": "In The Ending",
         "duration": "5:07",
-        "id": "6a28e96d624228c5cf8c59e0",
-        "featured": false
+        "featured": false,
+        "id": "6a28e96d624228c5cf8c59e0"
       }
     ],
     "links": [
@@ -1627,6 +1632,11 @@
         "label": "Apple Music",
         "url": "https://music.apple.com/us/album/lady-luck-feat-travis-ehrenstrom/1726992282?uo=4",
         "id": "6a28e96d624228c5cf8c59e3"
+      },
+      {
+        "label": "Vinyl",
+        "url": "https://elasticstage.com/tebmusic/releases/lady-luck-album",
+        "id": "6b27201041af9009ecce30b8"
       }
     ],
     "generateSlug": false,
