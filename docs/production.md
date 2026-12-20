@@ -298,6 +298,8 @@ give `DATABASE_URL` for Preview a working database. Until then:
 
 - **bandsintown.com blocks automated requests** (Cloudflare check). The artist page cannot be
   confirmed from a script; confirm ids through `rest.bandsintown.com` and ask Travis to click.
+- **elasticstage.com blocks automated requests too** (a Cloudflare check, December 2026), from
+  this sandbox and from GitHub's runners alike. Ask Travis to click vinyl links to confirm them.
 - **The deployed Apps Script and the live sheet cannot be seen from the repo.** Changes to
   `scripts/google-apps-script/MailingList.gs` do nothing until Travis pastes them into Google
   and redeploys the web app.
