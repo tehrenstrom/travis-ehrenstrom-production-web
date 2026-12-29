@@ -10,8 +10,7 @@ import { getPayload } from 'payload'
  *  - Secondary    -> "Upcoming shows" (/shows)
  *  - Positioning line covers BOTH acts (Travis solo + TEB), plus a one-line list promise.
  *
- * Mirrors src/endpoints/seed/home.ts (the source of truth). Idempotent — only touches
- * the hero; media and layout blocks are preserved. Run: pnpm tsx scripts/update-home-hero-cta.ts
+ * Idempotent — only touches the hero; media and layout blocks are preserved. Run: pnpm tsx scripts/update-home-hero-cta.ts
  */
 
 const textNode = (text: string) => ({
