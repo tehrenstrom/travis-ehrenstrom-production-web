@@ -189,6 +189,11 @@ gh api -X POST \
 Left out on purpose, because the repo is public: `form-submissions` (names, emails, messages)
 and `users`. They exist only in the database.
 
+So a database rebuilt from the backup has no users, and its `/admin` lets whoever visits first
+create the first admin account. This is the likely reason production had no users from the
+June 2026 rebuild until December 2026. After any restore or move to a new database, Travis
+creates his admin user before anything else; then run the admin check in the smoke test below.
+
 If a scheduled run fails without starting, read the run's annotations. In December 2026 one
 failed with "account is locked due to a billing issue", which only the account owner can fix.
 
@@ -248,6 +253,15 @@ Things that cost time before:
 
 After every production deploy, in a real browser:
 
+- The admin has an owner. This must print `{"initialized":true}`:
+
+  ```bash
+  curl -s https://www.tebmusic.com/api/users/init
+  ```
+
+  `false` means the `users` collection is empty and anyone who opens `/admin` can create the
+  first admin account. Stop and tell Travis. Don't judge this from `/admin`'s status code: it
+  answers 200 either way, and the redirect to `/admin/create-first-user` happens inside the page.
 - `/`, `/shows`, `/about`, `/music`, `/contact`, `/booking`, `/booking/solo`, `/booking/teb`,
   `/house-concerts`, `/mailing-list` load with status 200 and no console errors.
 - The shows lists on `/` and `/shows` have upcoming shows with times and ticket links. Only
@@ -284,6 +298,8 @@ give `DATABASE_URL` for Preview a working database. Until then:
 
 - **bandsintown.com blocks automated requests** (Cloudflare check). The artist page cannot be
   confirmed from a script; confirm ids through `rest.bandsintown.com` and ask Travis to click.
+- **elasticstage.com blocks automated requests too** (a Cloudflare check, December 2026), from
+  this sandbox and from GitHub's runners alike. Ask Travis to click vinyl links to confirm them.
 - **The deployed Apps Script and the live sheet cannot be seen from the repo.** Changes to
   `scripts/google-apps-script/MailingList.gs` do nothing until Travis pastes them into Google
   and redeploys the web app.
